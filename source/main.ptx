@@ -3003,7 +3003,10 @@ The <em>convolution</em> <m>u_1\ast u_2</m> (resp. <m>u_2\ast u_1</m>) is the un
 </definition>
 <remark xml:id="rmk-convolution-formula">
 <p>(i) From the proof of Theorem <xref ref="thm-translation-invariant" text="global"/>,
-<md>(u_1\ast u_2)(\phi)=(U\check\phi)(0)=\bigl(u_1\ast(u_2\ast\check\phi)\bigr)(0),\qquad(u_2\ast u_1)(\phi)=\bigl(u_2\ast(u_1\ast\check\phi)\bigr)(0).</md>
+<md>
+<mrow xml:id="eq-convolution-formula" number="yes">(u_1\ast u_2)(\phi)=(U\check\phi)(0)=\bigl(u_1\ast(u_2\ast\check\phi)\bigr)(0),\qquad(u_2\ast u_1)(\phi)=\bigl(u_2\ast(u_1\ast\check\phi)\bigr)(0).</mrow>
+</md>
+We can also define <m>u_1\ast u_2</m> and <m>u_2\ast u_1</m> by using <xref ref="eq-convolution-formula" text="global"/>.
 (ii) By definition, <m>(u_1\ast u_2)\ast\phi=u_1\ast(u_2\ast\phi)</m> and <m>(u_2\ast u_1)\ast\phi=u_2\ast(u_1\ast\phi)</m> for <m>\phi\in C_c^\infty(\R^n)</m>.</p>
 </remark>
 <lemma xml:id="lem-assoc-extension">
@@ -3045,6 +3048,177 @@ The claim follows.</p>
 Fix <m>\eps</m> and let <m>\delta\to0^+</m>: since <m>(u_i\ast u_j)\ast\chi_\eps</m> is continuous, its convolution with <m>\chi_\delta</m> converges to it pointwise (as in the proof of Theorem <xref ref="thm-mollification" text="global"/>).
 So <m>(u_1\ast u_2)\ast\chi_\eps=(u_2\ast u_1)\ast\chi_\eps</m>.
 Let <m>\eps\to0^+</m> (Theorem <xref ref="thm-mollify-distribution" text="global"/>): <m>u_1\ast u_2=u_2\ast u_1</m>.</p>
+</proof>
+</theorem>
+</subsection>
+<subsection xml:id="ssec-1126">
+<title>20261126</title>
+<lemma xml:id="lem-PDO-convolution-distributions">
+<statement>
+<p>Let <m>u\in\mathcal E'(\R^n)</m>, <m>v\in\mathcal D'(\R^n)</m> and let <m>P=\sum_{\abs\alpha\le m}a_\alpha\pr_x^\alpha</m> be a PDO with constant coefficients.
+Then <m>P(u\ast v)=(Pu)\ast v</m> and <m>P(v\ast u)=(Pv)\ast u</m>.</p>
+</statement>
+<proof>
+<p><em>Claim</em>: if <m>v_j,v\in\mathcal D'(\R^n)</m> and <m>\lim_jv_j=v</m> in <m>\mathcal D'(\R^n)</m>, then <m>\lim_ju\ast v_j=u\ast v</m> in <m>\mathcal D'(\R^n)</m>.
+Let <m>\phi\in C_c^\infty(\R^n)</m>.
+By <xref ref="eq-convolution-formula" text="global"/>,
+<md>(u\ast v_j)(\phi)=\bigl(u\ast(v_j\ast\check\phi)\bigr)(0)=u\bigl((v_j\ast\check\phi)(-\cdot)\bigr).</md>
+It is not difficult to check that <m>\lim_jv_j\ast\check\phi=v\ast\check\phi</m> in <m>C^\infty(\R^n)</m>.
+(Pointwise: <m>(v_j\ast\check\phi)(x)=v_j(\check\phi(x-\cdot))\to v(\check\phi(x-\cdot))</m>, and likewise for <m>\pr^\alpha(v_j\ast\check\phi)=v_j\ast\pr^\alpha\check\phi</m> (Remark <xref ref="rmk-distribution-convolution" text="global"/>).
+For <m>x,x'</m> in a compact set <m>L</m>, the supports of <m>\check\phi(x-\cdot)</m> lie in the compact set <m>K=L-\operatorname{supp}\check\phi</m>, and by <xref ref="eq-uniform-bound" text="global"/> the <m>v_j</m> satisfy one estimate <m>\abs{v_j(\psi)}\le C\sum_{\abs\beta\le k}\sup\abs{\pr^\beta\psi}</m> for <m>\operatorname{supp}\psi\subset K</m>, so
+<m>\abs{(v_j\ast\check\phi)(x)-(v_j\ast\check\phi)(x')}\le C\sum_{\abs\beta\le k}\sup\abs{\pr^\beta\check\phi(x-\cdot)-\pr^\beta\check\phi(x'-\cdot)}\le C'\abs{x-x'}</m>.
+Pointwise convergence plus this equicontinuity gives uniform convergence on <m>L</m>.)
+Since <m>u</m> is continuous on <m>C^\infty(\R^n)</m> (Theorem <xref ref="thm-extension-E-prime" text="global"/>), <m>\lim_j(u\ast v_j)(\phi)=u\bigl((v\ast\check\phi)(-\cdot)\bigr)=(u\ast v)(\phi)</m>.
+The claim follows.</p>
+<p>Take <m>v_j\in C_c^\infty(\R^n)</m> with <m>\lim_jv_j=v</m> in <m>\mathcal D'(\R^n)</m> (Theorem <xref ref="thm-density-test-functions" text="global"/>).
+<m>P</m> is continuous on <m>\mathcal D'(\R^n)</m>, <m>Pu\in\mathcal E'(\R^n)</m>, and <m>u\ast v_j</m> is the function <m>x\mapsto u(v_j(x-\cdot))</m>.
+By the claim and Lemma <xref ref="lem-PDO-convolution" text="global"/>,
+<md>P(u\ast v)=\lim_jP(u\ast v_j)=\lim_j(Pu)\ast v_j=(Pu)\ast v.</md>
+Similarly, by Theorem <xref ref="thm-convolution-commutative" text="global"/>, Remark <xref ref="rmk-distribution-convolution" text="global"/>(i) and the claim (applied to <m>Pv_j\to Pv</m>),
+<md>P(v\ast u)=P(u\ast v)=\lim_jP(u\ast v_j)=\lim_ju\ast(Pv_j)=u\ast(Pv)=(Pv)\ast u.</md></p>
+</proof>
+</lemma>
+<p>Let <m>E</m> be the fundamental solution of <m>\triangle=\sum_{j=1}^n\pr_{x_j}^2</m> in <m>\R^n</m> (Theorem <xref ref="thm-laplace-fundamental" text="global"/>).
+Recall that
+<md>
+<mrow>E(x)=\begin{cases}(2\pi)^{-1}\log\abs x&amp;n=2,\\-\dfrac{\abs x^{2-n}}{(n-2)c_n}&amp;n&gt;2,\end{cases}</mrow>
+</md>
+where <m>c_n</m> is the area of the unit sphere in <m>\R^n</m>.</p>
+<theorem xml:id="thm-elliptic-regularity-compact">
+<statement>
+<p>Let <m>u\in\mathcal E'(\R^n)</m>.
+If <m>\triangle u=f\in C_c^\infty(\R^n)</m>, then <m>u\in C^\infty(\R^n)</m>.</p>
+</statement>
+<proof>
+<p>Since <m>\triangle u=f</m>, <m>E\ast\triangle u=E\ast f\in C^\infty(\R^n)</m>.
+From Theorem <xref ref="thm-convolution-commutative" text="global"/> and Lemma <xref ref="lem-PDO-convolution-distributions" text="global"/>,
+<md>E\ast\triangle u=\triangle u\ast E=\triangle(u\ast E)=\triangle(E\ast u)=\triangle E\ast u=\delta_0\ast u.</md>
+<em>Claim</em>: <m>\delta_0\ast u=u</m>.
+Let <m>u_j\in C_c^\infty(\R^n)</m>, <m>\lim_ju_j=u</m> in <m>\mathcal D'(\R^n)</m> (Theorem <xref ref="thm-density-test-functions" text="global"/>).
+Then <m>\lim_j\delta_0\ast u_j=\delta_0\ast u</m> in <m>\mathcal D'(\R^n)</m> (claim in the proof of Lemma <xref ref="lem-PDO-convolution-distributions" text="global"/>).
+Since <m>(\delta_0\ast u_j)(x)=\delta_0(u_j(x-\cdot))=u_j(x)</m> for all <m>j</m> (Example <xref ref="ex-delta-convolution" text="global"/>), <m>\lim_j\delta_0\ast u_j=\lim_ju_j=u</m>.
+Thus <m>\delta_0\ast u=u</m>.
+From the claim, <m>u=E\ast f\in C^\infty(\R^n)</m>.</p>
+</proof>
+</theorem>
+<theorem xml:id="thm-weyl-lemma">
+<title>Weyl lemma</title>
+<statement>
+<p>Let <m>X\subset\R^n</m> be open.
+If <m>u\in\mathcal D'(X)</m> and <m>\triangle u=f\in C^\infty(X)</m>, then <m>u\in C^\infty(X)</m>.</p>
+</statement>
+<proof>
+<p>Let <m>Y\subset X</m> be open with <m>Y\Subset X</m>.
+Choose <m>\chi\in C_c^\infty(X)</m> with <m>\chi=1</m> in an open neighborhood <m>W</m> of <m>\overline Y</m> (Theorem <xref ref="thm-cutoff" text="global"/>).
+Let <m>v=\chi u\in\mathcal E'(X)\subset\mathcal E'(\R^n)</m>.
+By the product rule,
+<md>\triangle v=\triangle(\chi u)=\chi f+g,\qquad g=2\sum_{j=1}^n\frac{\pr\chi}{\pr x_j}\frac{\pr u}{\pr x_j}+(\triangle\chi)u\in\mathcal E'(\R^n).</md>
+Note that <m>g=0</m> in <m>W</m>, since all derivatives of <m>\chi</m> vanish there.
+By the computation in the proof of Theorem <xref ref="thm-elliptic-regularity-compact" text="global"/> (<m>E\ast\triangle w=\delta_0\ast w=w</m> for <m>w\in\mathcal E'(\R^n)</m>),
+<md>
+<mrow xml:id="eq-weyl-decomposition" number="yes">E\ast(\triangle v)=v=E\ast\chi f+E\ast g.</mrow>
+</md>
+Since <m>\chi f\in C_c^\infty(\R^n)</m>, <m>E\ast\chi f\in C^\infty(\R^n)</m>.
+We claim that <m>E\ast g\in C^\infty(Y)</m>.
+If so, then <m>\chi u=E\ast\chi f+E\ast g\in C^\infty(Y)</m> by <xref ref="eq-weyl-decomposition" text="global"/>.
+Since <m>\chi=1</m> in <m>Y</m>, <m>u\in C^\infty(Y)</m>.
+As <m>Y</m> is arbitrary, <m>u\in C^\infty(X)</m>.</p>
+<p><em>Proof of the claim</em>:
+Let <m>x_0\in Y</m>.
+We prove that <m>E\ast g</m> is smooth near <m>x_0</m>.
+Let <m>r&gt;0</m> be small so that <m>\overline B(x_0,2r)\subset W</m>.
+Then <m>\overline B(x_0,2r)\cap\operatorname{supp} g=\emptyset</m>.
+Choose <m>\Psi\in C_c^\infty(\R^n\setminus\overline B(x_0,2r))</m> with <m>\Psi=1</m> near the compact set <m>\operatorname{supp} g</m> (Theorem <xref ref="thm-cutoff" text="global"/>).
+For <m>\eps&gt;0</m> put
+<md>
+<mrow>E_\eps(x)\coloneqq\begin{cases}(4\pi)^{-1}\log(\abs x^2+\eps^2)&amp;n=2,\\-\dfrac{(\abs x^2+\eps^2)^{(2-n)/2}}{(n-2)c_n}&amp;n\ge3,\end{cases}\qquad E_\eps\in C^\infty(\R^n).</mrow>
+</md>
+Then <m>E_\eps\to E</m> pointwise on <m>\R^n\setminus\set0</m>, and for <m>0&lt;\eps\le1</m>, <m>\abs{E_\eps}\le\abs E+C_R</m> on <m>\abs x\le R</m>.
+By dominated convergence, <m>E_\eps\to E</m> in <m>\mathcal D'(\R^n)</m>.
+So <m>E\ast g=g\ast E=\lim_{\eps\to0^+}g\ast E_\eps=\lim_{\eps\to0^+}E_\eps\ast g</m> in <m>\mathcal D'(\R^n)</m>, by Theorem <xref ref="thm-convolution-commutative" text="global"/> and the claim in the proof of Lemma <xref ref="lem-PDO-convolution-distributions" text="global"/> (applied along sequences <m>\eps_j\to0^+</m>).
+For <m>x\in B(x_0,r)</m>,
+<md>(E_\eps\ast g)(x)=g\bigl(E_\eps(x-\cdot)\bigr)=g\bigl(\Psi(\cdot)E_\eps(x-\cdot)\bigr),</md>
+and for <m>y\in\operatorname{supp}\Psi</m> we have <m>\abs{x-y}\ge\abs{y-x_0}-\abs{x-x_0}&gt;2r-r=r</m>.
+Since <m>E_\eps\to E</m> with all derivatives uniformly on compact subsets of <m>\set{\abs z\ge r}</m>, <m>\Psi E_\eps(x-\cdot)\to\Psi E(x-\cdot)</m> in <m>C_c^\infty(\R^n)</m> as <m>\eps\to0^+</m>, uniformly in <m>x\in B(x_0,r)</m>.
+Hence
+<md>(E\ast g)(x)=g\bigl(\Psi(\cdot)E(x-\cdot)\bigr),\qquad x\in B(x_0,r).</md>
+The right-hand side is smooth in <m>x\in B(x_0,r)</m> by Theorem <xref ref="thm-smooth-dependence" text="global"/>, since <m>(x,y)\mapsto\Psi(y)E(x-y)</m> is smooth there (<m>E</m> is smooth away from <m>0</m>).
+The claim follows.</p>
+</proof>
+</theorem>
+</subsection>
+</section>
+<section xml:id="sec-tensor-products">
+<title>Tensor Products and the Schwartz Kernel Theorem</title>
+<subsection xml:id="ssec-1126b">
+<title>20261126 (continued)</title>
+<p>In this chapter, we introduce the tensor product of distributions and the Schwartz kernel theorem.</p>
+<definition xml:id="def-tensor-product-functions">
+<statement>
+<p>Let <m>X\subset\R^{n_1}</m>, <m>Y\subset\R^{n_2}</m> be open sets, <m>u_1\in C^\infty(X)</m>, <m>u_2\in C^\infty(Y)</m>.
+The function
+<md>(u_1\otimes u_2)(x,y)\coloneqq u_1(x)u_2(y),\qquad x\in X,\ y\in Y,</md>
+is called the <em>tensor product</em> of <m>u_1</m> and <m>u_2</m>.</p>
+</statement>
+</definition>
+<theorem xml:id="thm-tensor-product">
+<statement>
+<p>Let <m>u_1\in\mathcal D'(X)</m>, <m>u_2\in\mathcal D'(Y)</m>.
+Then there is a unique distribution <m>u\in\mathcal D'(X\times Y)</m> such that
+<md>u(\phi_1\otimes\phi_2)=u_1(\phi_1)u_2(\phi_2)\qquad\text{for all }\phi_1\in C_c^\infty(X),\ \phi_2\in C_c^\infty(Y).</md>
+Moreover,
+<md>u(\phi)=u_1\bigl(u_2(\phi(x,y))\bigr)=u_2\bigl(u_1(\phi(x,y))\bigr)\qquad\text{for all }\phi\in C_c^\infty(X\times Y),</md>
+where <m>u_1</m> acts on <m>x</m> and <m>u_2</m> acts on <m>y</m>.
+We call <m>u</m> the <em>tensor product</em> of <m>u_1</m> and <m>u_2</m> and write <m>u=u_1\otimes u_2</m>.</p>
+</statement>
+<proof>
+<p><q>Uniqueness</q>:
+Let <m>u\in\mathcal D'(X\times Y)</m> with <m>u(\phi_1\otimes\phi_2)=0</m> for all <m>\phi_1\in C_c^\infty(X)</m>, <m>\phi_2\in C_c^\infty(Y)</m>.
+We need to show that <m>u=0</m>.
+Take <m>\chi_1\in C_c^\infty(\R^{n_1})</m>, <m>\chi_2\in C_c^\infty(\R^{n_2})</m>, <m>\chi_1,\chi_2\ge0</m>, <m>\int\chi_1=\int\chi_2=1</m>, <m>\chi_1(x)=0</m> if <m>\abs x&gt;1</m>, <m>\chi_2(y)=0</m> if <m>\abs y&gt;1</m>.
+For <m>\eps&gt;0</m> put
+<md>\Phi_\eps(x,y)\coloneqq\eps^{-n_1-n_2}\chi_1\Bigl(\frac x\eps\Bigr)\chi_2\Bigl(\frac y\eps\Bigr)\in C_c^\infty(\R^{n_1+n_2}).</md>
+Then <m>\int_{\R^{n_1+n_2}}\Phi_\eps\,dx\,dy=\int\eps^{-n_1}\chi_1(x/\eps)\,dx\int\eps^{-n_2}\chi_2(y/\eps)\,dy=1</m>.
+Let <m>\Omega\subset X\times Y</m> be open with <m>\Omega\Subset X\times Y</m>.
+Let <m>\tau=\tau_1(x)\tau_2(y)\in C_c^\infty(X\times Y)</m> with <m>\tau=1</m> in a neighborhood of <m>\overline\Omega</m>, where <m>\tau_1\in C_c^\infty(X)</m>, <m>\tau_2\in C_c^\infty(Y)</m>.
+(Take <m>\tau_j=1</m> near the projection of <m>\overline\Omega</m> to <m>X</m>, resp. <m>Y</m>, by Theorem <xref ref="thm-cutoff" text="global"/>.)
+Then <m>\tau u\in\mathcal E'(\R^{n_1+n_2})</m>.
+As in Theorem <xref ref="thm-mollify-distribution" text="global"/> (its proof works for any nonnegative mollifier with integral <m>1</m>; here <m>\operatorname{supp}\Phi_1\subset\overline B(0,\sqrt2)</m>), <m>\lim_{\eps\to0^+}\tau u\ast\Phi_\eps=\tau u</m> in <m>\mathcal D'(\R^{n_1+n_2})</m>.
+Now, since <m>\tau(x',y')\Phi_\eps(x-x',y-y')=\bigl[\tau_1(x')\eps^{-n_1}\chi_1(\tfrac{x-x'}\eps)\bigr]\bigl[\tau_2(y')\eps^{-n_2}\chi_2(\tfrac{y-y'}\eps)\bigr]</m>,
+<md>(\tau u\ast\Phi_\eps)(x,y)=u\Bigl(\tau_1(\cdot)\eps^{-n_1}\chi_1\Bigl(\frac{x-\cdot}\eps\Bigr)\otimes\tau_2(\cdot)\eps^{-n_2}\chi_2\Bigl(\frac{y-\cdot}\eps\Bigr)\Bigr)=0</md>
+for all <m>\eps&gt;0</m>.
+Thus <m>\tau u=0</m>.
+Hence <m>u=0</m> in <m>\Omega</m>: for <m>\phi\in C_c^\infty(\Omega)</m>, <m>u(\phi)=u(\tau\phi)=(\tau u)(\phi)=0</m>.
+Since <m>\Omega</m> is arbitrary, <m>u=0</m> in <m>X\times Y</m> (Theorem <xref ref="thm-localization" text="global"/>).</p>
+<p><q>Existence</q>:
+Define <m>u\colon C_c^\infty(X\times Y)\to\C</m> by
+<md>u(\phi)\coloneqq u_1\bigl(u_2(\phi(x,y))\bigr),\qquad\phi\in C_c^\infty(X\times Y).</md>
+(By Theorem <xref ref="thm-smooth-dependence" text="global"/>, <m>x\mapsto u_2(\phi(x,\cdot))</m> is in <m>C_c^\infty(X)</m> and <m>\pr_x^\alpha u_2(\phi(x,y))=u_2(\pr_x^\alpha\phi(x,y))</m>.)
+<em>Claim</em>: <m>u\in\mathcal D'(X\times Y)</m>.
+Clearly <m>u</m> is linear.
+Let <m>K\subset X\times Y</m> be compact.
+Let <m>K_1\subset X</m>, <m>K_2\subset Y</m> be compact sets so that <m>K\subset K_1\times K_2</m> (e.g. the projections of <m>K</m>).
+We can find <m>C_j&gt;0</m>, <m>k_j\in\N</m>, <m>j=1,2</m>, such that
+<md>\abs{u_1(\phi_1)}\le C_1\sum_{\abs\alpha\le k_1}\sup_{K_1}\abs{\pr_x^\alpha\phi_1}</md>
+for all <m>\phi_1\in C_c^\infty(X)</m> with <m>\operatorname{supp}\phi_1\subset K_1</m>, and
+<md>\abs{u_2(\phi_2)}\le C_2\sum_{\abs\beta\le k_2}\sup_{K_2}\abs{\pr_y^\beta\phi_2}</md>
+for all <m>\phi_2\in C_c^\infty(Y)</m> with <m>\operatorname{supp}\phi_2\subset K_2</m>.
+Let <m>\phi\in C_c^\infty(X\times Y)</m> with <m>\operatorname{supp}\phi\subset K</m>.
+Then <m>\operatorname{supp} u_2(\phi(\cdot,y))\subset K_1</m> and <m>\operatorname{supp}\pr_x^\alpha\phi(x,\cdot)\subset K_2</m> for every <m>x</m>, so
+<md>
+<mrow>\abs{u_1\bigl(u_2(\phi(x,y))\bigr)}
+        &amp;\le C_1\sum_{\abs\alpha\le k_1}\sup_{x\in K_1}\abs{\pr_x^\alpha u_2(\phi(x,y))}</mrow>
+<mrow>&amp;=C_1\sum_{\abs\alpha\le k_1}\sup_{x\in K_1}\abs{u_2\bigl(\pr_x^\alpha\phi(x,y)\bigr)}</mrow>
+<mrow>&amp;\le C_1C_2\sum_{\abs\alpha\le k_1}\sum_{\abs\beta\le k_2}\sup_{\substack{x\in K_1</mrow>
+<mrow>y\in K_2}}\abs{\pr_x^\alpha\pr_y^\beta\phi(x,y)}</mrow>
+<mrow>&amp;\le C_1C_2\sum_{\abs\gamma\le k_1+k_2}\sup_K\abs{\pr^\gamma\phi}.</mrow>
+</md>
+Thus <m>u\in\mathcal D'(X\times Y)</m>.
+Also <m>u(\phi_1\otimes\phi_2)=u_1(\phi_1u_2(\phi_2))=u_1(\phi_1)u_2(\phi_2)</m>.</p>
+<p>Define <m>\widetilde u(\phi)\coloneqq u_2\bigl(u_1(\phi(x,y))\bigr)</m>, <m>\phi\in C_c^\infty(X\times Y)</m>.
+We can repeat the procedure above and deduce that <m>\widetilde u\in\mathcal D'(X\times Y)</m>.
+Since <m>\widetilde u(\phi_1\otimes\phi_2)=u(\phi_1\otimes\phi_2)=u_1(\phi_1)u_2(\phi_2)</m> for all <m>\phi_1\in C_c^\infty(X)</m>, <m>\phi_2\in C_c^\infty(Y)</m>, from uniqueness (applied to <m>u-\widetilde u</m>), <m>u=\widetilde u</m>.
+Thus <m>u_2(u_1(\phi(x,y)))=u_1(u_2(\phi(x,y)))</m> for all <m>\phi\in C_c^\infty(X\times Y)</m>.</p>
 </proof>
 </theorem>
 </subsection>
