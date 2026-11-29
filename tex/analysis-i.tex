@@ -3622,6 +3622,204 @@ Both commute with $\tau_h$.
 \end{proof}
 
 \newpage
+\subsection{20261126}\label{ssec:1126}
+\begin{lm}\label{lem:PDO-convolution-distributions}
+    Let $u\in\mathcal E'(\R^n)$, $v\in\mathcal D'(\R^n)$ and let $P=\sum_{\abs\alpha\le m}a_\alpha\pr_x^\alpha$ be a PDO with constant coefficients.
+    Then $P(u\ast v)=(Pu)\ast v$ and $P(v\ast u)=(Pv)\ast u$.
+\end{lm}
+\begin{proof}
+    \textit{Claim}: if $v_j,v\in\mathcal D'(\R^n)$ and $\lim_jv_j=v$ in $\mathcal D'(\R^n)$, then $\lim_ju\ast v_j=u\ast v$ in $\mathcal D'(\R^n)$.
+    Let $\phi\in C_c^\infty(\R^n)$.
+    By \eqref{eq:convolution-formula},
+    \begin{align*}
+        (u\ast v_j)(\phi)=\bigl(u\ast(v_j\ast\check\phi)\bigr)(0)=u\bigl((v_j\ast\check\phi)(-\cdot)\bigr).
+    \end{align*}
+    It is not difficult to check that $\lim_jv_j\ast\check\phi=v\ast\check\phi$ in $C^\infty(\R^n)$.
+    (Pointwise: $(v_j\ast\check\phi)(x)=v_j(\check\phi(x-\cdot))\to v(\check\phi(x-\cdot))$, and likewise for $\pr^\alpha(v_j\ast\check\phi)=v_j\ast\pr^\alpha\check\phi$ (Remark \ref{rmk:distribution-convolution}).
+    For $x,x'$ in a compact set $L$, the supports of $\check\phi(x-\cdot)$ lie in the compact set $K=L-\sp\check\phi$, and by \eqref{eq:uniform-bound} the $v_j$ satisfy one estimate $\abs{v_j(\psi)}\le C\sum_{\abs\beta\le k}\sup\abs{\pr^\beta\psi}$ for $\sp\psi\subset K$, so
+    $\abs{(v_j\ast\check\phi)(x)-(v_j\ast\check\phi)(x')}\le C\sum_{\abs\beta\le k}\sup\abs{\pr^\beta\check\phi(x-\cdot)-\pr^\beta\check\phi(x'-\cdot)}\le C'\abs{x-x'}$.
+    Pointwise convergence plus this equicontinuity gives uniform convergence on $L$.)
+    Since $u$ is continuous on $C^\infty(\R^n)$ (Theorem \ref{thm:extension-E-prime}), $\lim_j(u\ast v_j)(\phi)=u\bigl((v\ast\check\phi)(-\cdot)\bigr)=(u\ast v)(\phi)$.
+    The claim follows.
+
+    Take $v_j\in C_c^\infty(\R^n)$ with $\lim_jv_j=v$ in $\mathcal D'(\R^n)$ (Theorem \ref{thm:density-test-functions}).
+    $P$ is continuous on $\mathcal D'(\R^n)$, $Pu\in\mathcal E'(\R^n)$, and $u\ast v_j$ is the function $x\mapsto u(v_j(x-\cdot))$.
+    By the claim and Lemma \ref{lem:PDO-convolution},
+    \begin{align*}
+        P(u\ast v)=\lim_jP(u\ast v_j)=\lim_j(Pu)\ast v_j=(Pu)\ast v.
+    \end{align*}
+    Similarly, by Theorem \ref{thm:convolution-commutative}, Remark \ref{rmk:distribution-convolution}(i) and the claim (applied to $Pv_j\to Pv$),
+    \begin{align*}
+        P(v\ast u)=P(u\ast v)=\lim_jP(u\ast v_j)=\lim_ju\ast(Pv_j)=u\ast(Pv)=(Pv)\ast u.
+    \end{align*}
+\end{proof}
+
+Let $E$ be the fundamental solution of $\triangle=\sum_{j=1}^n\pr_{x_j}^2$ in $\R^n$ (Theorem \ref{thm:laplace-fundamental}).
+Recall that
+\begin{align*}
+    E(x)=\begin{cases}(2\pi)^{-1}\log\abs x&n=2,\\-\dfrac{\abs x^{2-n}}{(n-2)c_n}&n>2,\end{cases}
+\end{align*}
+where $c_n$ is the area of the unit sphere in $\R^n$.
+
+\begin{thm}\label{thm:elliptic-regularity-compact}
+    Let $u\in\mathcal E'(\R^n)$.
+    If $\triangle u=f\in C_c^\infty(\R^n)$, then $u\in C^\infty(\R^n)$.
+\end{thm}
+\begin{proof}
+    Since $\triangle u=f$, $E\ast\triangle u=E\ast f\in C^\infty(\R^n)$.
+    From Theorem \ref{thm:convolution-commutative} and Lemma \ref{lem:PDO-convolution-distributions},
+    \begin{align*}
+        E\ast\triangle u=\triangle u\ast E=\triangle(u\ast E)=\triangle(E\ast u)=\triangle E\ast u=\delta_0\ast u.
+    \end{align*}
+    \textit{Claim}: $\delta_0\ast u=u$.
+    Let $u_j\in C_c^\infty(\R^n)$, $\lim_ju_j=u$ in $\mathcal D'(\R^n)$ (Theorem \ref{thm:density-test-functions}).
+    Then $\lim_j\delta_0\ast u_j=\delta_0\ast u$ in $\mathcal D'(\R^n)$ (claim in the proof of Lemma \ref{lem:PDO-convolution-distributions}).
+    Since $(\delta_0\ast u_j)(x)=\delta_0(u_j(x-\cdot))=u_j(x)$ for all $j$ (Example \ref{ex:delta-convolution}), $\lim_j\delta_0\ast u_j=\lim_ju_j=u$.
+    Thus $\delta_0\ast u=u$.
+    From the claim, $u=E\ast f\in C^\infty(\R^n)$.
+\end{proof}
+
+\begin{thm}[Weyl lemma]\label{thm:weyl-lemma}
+    Let $X\subset\R^n$ be open.
+    If $u\in\mathcal D'(X)$ and $\triangle u=f\in C^\infty(X)$, then $u\in C^\infty(X)$.
+\end{thm}
+\begin{proof}
+    Let $Y\subset X$ be open with $Y\Subset X$.
+    Choose $\chi\in C_c^\infty(X)$ with $\chi=1$ in an open neighborhood $W$ of $\bar Y$ (Theorem \ref{thm:cutoff}).
+    Let $v=\chi u\in\mathcal E'(X)\subset\mathcal E'(\R^n)$.
+    By the product rule,
+    \begin{align*}
+        \triangle v=\triangle(\chi u)=\chi f+g,\qquad g=2\sum_{j=1}^n\frac{\pr\chi}{\pr x_j}\frac{\pr u}{\pr x_j}+(\triangle\chi)u\in\mathcal E'(\R^n).
+    \end{align*}
+    Note that $g=0$ in $W$, since all derivatives of $\chi$ vanish there.
+    By the computation in the proof of Theorem \ref{thm:elliptic-regularity-compact} ($E\ast\triangle w=\delta_0\ast w=w$ for $w\in\mathcal E'(\R^n)$),
+    \begin{align}\label{eq:weyl-decomposition}
+        E\ast(\triangle v)=v=E\ast\chi f+E\ast g.
+    \end{align}
+    Since $\chi f\in C_c^\infty(\R^n)$, $E\ast\chi f\in C^\infty(\R^n)$.
+    We claim that $E\ast g\in C^\infty(Y)$.
+    If so, then $\chi u=E\ast\chi f+E\ast g\in C^\infty(Y)$ by \eqref{eq:weyl-decomposition}.
+    Since $\chi=1$ in $Y$, $u\in C^\infty(Y)$.
+    As $Y$ is arbitrary, $u\in C^\infty(X)$.
+
+    \textit{Proof of the claim}:
+    Let $x_0\in Y$.
+    We prove that $E\ast g$ is smooth near $x_0$.
+    Let $r>0$ be small so that $\bar B(x_0,2r)\subset W$.
+    Then $\bar B(x_0,2r)\cap\sp g=\emptyset$.
+    Choose $\Psi\in C_c^\infty(\R^n\setminus\bar B(x_0,2r))$ with $\Psi=1$ near the compact set $\sp g$ (Theorem \ref{thm:cutoff}).
+    For $\eps>0$ put
+    \begin{align*}
+        E_\eps(x)\coloneqq\begin{cases}(4\pi)^{-1}\log(\abs x^2+\eps^2)&n=2,\\-\dfrac{(\abs x^2+\eps^2)^{(2-n)/2}}{(n-2)c_n}&n\ge3,\end{cases}\qquad E_\eps\in C^\infty(\R^n).
+    \end{align*}
+    Then $E_\eps\to E$ pointwise on $\R^n\setminus\set0$, and for $0<\eps\le1$, $\abs{E_\eps}\le\abs E+C_R$ on $\abs x\le R$.
+    By dominated convergence, $E_\eps\to E$ in $\mathcal D'(\R^n)$.
+    So $E\ast g=g\ast E=\lim_{\eps\to0^+}g\ast E_\eps=\lim_{\eps\to0^+}E_\eps\ast g$ in $\mathcal D'(\R^n)$, by Theorem \ref{thm:convolution-commutative} and the claim in the proof of Lemma \ref{lem:PDO-convolution-distributions} (applied along sequences $\eps_j\to0^+$).
+    For $x\in B(x_0,r)$,
+    \begin{align*}
+        (E_\eps\ast g)(x)=g\bigl(E_\eps(x-\cdot)\bigr)=g\bigl(\Psi(\cdot)E_\eps(x-\cdot)\bigr),
+    \end{align*}
+    and for $y\in\sp\Psi$ we have $\abs{x-y}\ge\abs{y-x_0}-\abs{x-x_0}>2r-r=r$.
+    Since $E_\eps\to E$ with all derivatives uniformly on compact subsets of $\set{\abs z\ge r}$, $\Psi E_\eps(x-\cdot)\to\Psi E(x-\cdot)$ in $C_c^\infty(\R^n)$ as $\eps\to0^+$, uniformly in $x\in B(x_0,r)$.
+    Hence
+    \begin{align*}
+        (E\ast g)(x)=g\bigl(\Psi(\cdot)E(x-\cdot)\bigr),\qquad x\in B(x_0,r).
+    \end{align*}
+    The right-hand side is smooth in $x\in B(x_0,r)$ by Theorem \ref{thm:smooth-dependence}, since $(x,y)\mapsto\Psi(y)E(x-y)$ is smooth there ($E$ is smooth away from $0$).
+    The claim follows.
+\end{proof}
+
+
+\newpage
+\section{Tensor Products and the Schwartz Kernel Theorem}\label{sec:tensor-products}
+\subsection{20261126 (continued)}\label{ssec:1126b}
+In this chapter, we introduce the tensor product of distributions and the Schwartz kernel theorem.
+
+\begin{df}\label{def:tensor-product-functions}
+    Let $X\subset\R^{n_1}$, $Y\subset\R^{n_2}$ be open sets, $u_1\in C^\infty(X)$, $u_2\in C^\infty(Y)$.
+    The function
+    \begin{align*}
+        (u_1\otimes u_2)(x,y)\coloneqq u_1(x)u_2(y),\qquad x\in X,\ y\in Y,
+    \end{align*}
+    is called the \textit{tensor product} of $u_1$ and $u_2$.
+\end{df}
+
+\begin{thm}\label{thm:tensor-product}
+    Let $u_1\in\mathcal D'(X)$, $u_2\in\mathcal D'(Y)$.
+    Then there is a unique distribution $u\in\mathcal D'(X\times Y)$ such that
+    \begin{align*}
+        u(\phi_1\otimes\phi_2)=u_1(\phi_1)u_2(\phi_2)\qquad\text{for all }\phi_1\in C_c^\infty(X),\ \phi_2\in C_c^\infty(Y).
+    \end{align*}
+    Moreover,
+    \begin{align*}
+        u(\phi)=u_1\bigl(u_2(\phi(x,y))\bigr)=u_2\bigl(u_1(\phi(x,y))\bigr)\qquad\text{for all }\phi\in C_c^\infty(X\times Y),
+    \end{align*}
+    where $u_1$ acts on $x$ and $u_2$ acts on $y$.
+    We call $u$ the \textit{tensor product} of $u_1$ and $u_2$ and write $u=u_1\otimes u_2$.
+\end{thm}
+\begin{proof}
+    ``Uniqueness'':
+    Let $u\in\mathcal D'(X\times Y)$ with $u(\phi_1\otimes\phi_2)=0$ for all $\phi_1\in C_c^\infty(X)$, $\phi_2\in C_c^\infty(Y)$.
+    We need to show that $u=0$.
+    Take $\chi_1\in C_c^\infty(\R^{n_1})$, $\chi_2\in C_c^\infty(\R^{n_2})$, $\chi_1,\chi_2\ge0$, $\int\chi_1=\int\chi_2=1$, $\chi_1(x)=0$ if $\abs x>1$, $\chi_2(y)=0$ if $\abs y>1$.
+    For $\eps>0$ put
+    \begin{align*}
+        \Phi_\eps(x,y)\coloneqq\eps^{-n_1-n_2}\chi_1\Bigl(\frac x\eps\Bigr)\chi_2\Bigl(\frac y\eps\Bigr)\in C_c^\infty(\R^{n_1+n_2}).
+    \end{align*}
+    Then $\int_{\R^{n_1+n_2}}\Phi_\eps\d x\d y=\int\eps^{-n_1}\chi_1(x/\eps)\d x\int\eps^{-n_2}\chi_2(y/\eps)\d y=1$.
+    Let $\Omega\subset X\times Y$ be open with $\Omega\Subset X\times Y$.
+    Let $\tau=\tau_1(x)\tau_2(y)\in C_c^\infty(X\times Y)$ with $\tau=1$ in a neighborhood of $\bar\Omega$, where $\tau_1\in C_c^\infty(X)$, $\tau_2\in C_c^\infty(Y)$.
+    (Take $\tau_j=1$ near the projection of $\bar\Omega$ to $X$, resp.\ $Y$, by Theorem \ref{thm:cutoff}.)
+    Then $\tau u\in\mathcal E'(\R^{n_1+n_2})$.
+    As in Theorem \ref{thm:mollify-distribution} (its proof works for any nonnegative mollifier with integral $1$; here $\sp\Phi_1\subset\bar B(0,\sqrt2)$), $\lim_{\eps\to0^+}\tau u\ast\Phi_\eps=\tau u$ in $\mathcal D'(\R^{n_1+n_2})$.
+    Now, since $\tau(x',y')\Phi_\eps(x-x',y-y')=\bigl[\tau_1(x')\eps^{-n_1}\chi_1(\tfrac{x-x'}\eps)\bigr]\bigl[\tau_2(y')\eps^{-n_2}\chi_2(\tfrac{y-y'}\eps)\bigr]$,
+    \begin{align*}
+        (\tau u\ast\Phi_\eps)(x,y)=u\Bigl(\tau_1(\cdot)\eps^{-n_1}\chi_1\Bigl(\frac{x-\cdot}\eps\Bigr)\otimes\tau_2(\cdot)\eps^{-n_2}\chi_2\Bigl(\frac{y-\cdot}\eps\Bigr)\Bigr)=0
+    \end{align*}
+    for all $\eps>0$.
+    Thus $\tau u=0$.
+    Hence $u=0$ in $\Omega$: for $\phi\in C_c^\infty(\Omega)$, $u(\phi)=u(\tau\phi)=(\tau u)(\phi)=0$.
+    Since $\Omega$ is arbitrary, $u=0$ in $X\times Y$ (Theorem \ref{thm:localization}).
+
+    ``Existence'':
+    Define $u\colon C_c^\infty(X\times Y)\to\C$ by
+    \begin{align*}
+        u(\phi)\coloneqq u_1\bigl(u_2(\phi(x,y))\bigr),\qquad\phi\in C_c^\infty(X\times Y).
+    \end{align*}
+    (By Theorem \ref{thm:smooth-dependence}, $x\mapsto u_2(\phi(x,\cdot))$ is in $C_c^\infty(X)$ and $\pr_x^\alpha u_2(\phi(x,y))=u_2(\pr_x^\alpha\phi(x,y))$.)
+    \textit{Claim}: $u\in\mathcal D'(X\times Y)$.
+    Clearly $u$ is linear.
+    Let $K\subset X\times Y$ be compact.
+    Let $K_1\subset X$, $K_2\subset Y$ be compact sets so that $K\subset K_1\times K_2$ (e.g.\ the projections of $K$).
+    We can find $C_j>0$, $k_j\in\N$, $j=1,2$, such that
+    \begin{align*}
+        \abs{u_1(\phi_1)}\le C_1\sum_{\abs\alpha\le k_1}\sup_{K_1}\abs{\pr_x^\alpha\phi_1}
+    \end{align*}
+    for all $\phi_1\in C_c^\infty(X)$ with $\sp\phi_1\subset K_1$, and
+    \begin{align*}
+        \abs{u_2(\phi_2)}\le C_2\sum_{\abs\beta\le k_2}\sup_{K_2}\abs{\pr_y^\beta\phi_2}
+    \end{align*}
+    for all $\phi_2\in C_c^\infty(Y)$ with $\sp\phi_2\subset K_2$.
+    Let $\phi\in C_c^\infty(X\times Y)$ with $\sp\phi\subset K$.
+    Then $\sp u_2(\phi(\cdot,y))\subset K_1$ and $\sp\pr_x^\alpha\phi(x,\cdot)\subset K_2$ for every $x$, so
+    \begin{align*}
+        \abs{u_1\bigl(u_2(\phi(x,y))\bigr)}
+        &\le C_1\sum_{\abs\alpha\le k_1}\sup_{x\in K_1}\abs{\pr_x^\alpha u_2(\phi(x,y))}\\
+        &=C_1\sum_{\abs\alpha\le k_1}\sup_{x\in K_1}\abs{u_2\bigl(\pr_x^\alpha\phi(x,y)\bigr)}\\
+        &\le C_1C_2\sum_{\abs\alpha\le k_1}\sum_{\abs\beta\le k_2}\sup_{\substack{x\in K_1\\y\in K_2}}\abs{\pr_x^\alpha\pr_y^\beta\phi(x,y)}\\
+        &\le C_1C_2\sum_{\abs\gamma\le k_1+k_2}\sup_K\abs{\pr^\gamma\phi}.
+    \end{align*}
+    Thus $u\in\mathcal D'(X\times Y)$.
+    Also $u(\phi_1\otimes\phi_2)=u_1(\phi_1u_2(\phi_2))=u_1(\phi_1)u_2(\phi_2)$.
+
+    Define $\tilde u(\phi)\coloneqq u_2\bigl(u_1(\phi(x,y))\bigr)$, $\phi\in C_c^\infty(X\times Y)$.
+    We can repeat the procedure above and deduce that $\tilde u\in\mathcal D'(X\times Y)$.
+    Since $\tilde u(\phi_1\otimes\phi_2)=u(\phi_1\otimes\phi_2)=u_1(\phi_1)u_2(\phi_2)$ for all $\phi_1\in C_c^\infty(X)$, $\phi_2\in C_c^\infty(Y)$, from uniqueness (applied to $u-\tilde u$), $u=\tilde u$.
+    Thus $u_2(u_1(\phi(x,y)))=u_1(u_2(\phi(x,y)))$ for all $\phi\in C_c^\infty(X\times Y)$.
+\end{proof}
+
+
+\newpage
 \appendix
 \section{Sard's Theorem and Applications}\label{app:sard}
 {\small\textit{TA session notes, based on the handout by Shou-Heng Xiang (相守恆).}}
