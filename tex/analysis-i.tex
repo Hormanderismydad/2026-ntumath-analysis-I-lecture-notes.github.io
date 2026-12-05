@@ -3820,6 +3820,463 @@ In this chapter, we introduce the tensor product of distributions and the Schwar
 
 
 \newpage
+\subsection{20261201}\label{ssec:1201}
+\begin{df}[The operator $T_K$]
+    Let $X\subset\R^{n_1}$, $Y\subset\R^{n_2}$ be open sets and $K\in\mathcal D'(X\times Y)$.
+    Then $K$ defines a linear operator
+    \begin{align*}
+        T_K\colon C_c^\infty(Y)\to\mathcal D'(X),\qquad(T_K\phi)(\psi)\coloneqq K(\psi\otimes\phi),\quad\psi\in C_c^\infty(X).
+    \end{align*}
+    ($T_K\phi\in\mathcal D'(X)$: if $\psi_j\to\psi$ in $C_c^\infty(X)$, then $\psi_j\otimes\phi\to\psi\otimes\phi$ in $C_c^\infty(X\times Y)$.)
+    A linear operator $A\colon C_c^\infty(Y)\to\mathcal D'(X)$ is called \textit{continuous} if $\lim_{j\to+\infty}\phi_j=\phi$ in $C_c^\infty(Y)$ implies $\lim_{j\to+\infty}A\phi_j=A\phi$ in $\mathcal D'(X)$.
+\end{df}
+
+\begin{remark}
+    $T_K$ is continuous:
+    let $\lim_j\phi_j=\phi$ in $C_c^\infty(Y)$ and $\psi\in C_c^\infty(X)$.
+    Then $\lim_j\psi\otimes\phi_j=\psi\otimes\phi$ in $C_c^\infty(X\times Y)$, so
+    \begin{align*}
+        \lim_{j\to+\infty}(T_K\phi_j)(\psi)=\lim_{j\to+\infty}K(\psi\otimes\phi_j)=K(\psi\otimes\phi)=(T_K\phi)(\psi).
+    \end{align*}
+\end{remark}
+
+\begin{thm}[Schwartz kernel theorem, \textit{Th\'eorie des noyaux}, ICM 1950]\label{thm:schwartz-kernel}
+    For every continuous linear operator $A\colon C_c^\infty(Y)\to\mathcal D'(X)$, there is one and only one distribution $K\in\mathcal D'(X\times Y)$ such that
+    \begin{align*}
+        (A\phi)(\psi)=K(\psi\otimes\phi)\qquad\text{for all }\phi\in C_c^\infty(Y),\ \psi\in C_c^\infty(X).
+    \end{align*}
+\end{thm}
+
+\begin{df}[Schwartz kernel]
+    The distribution $K$ in Theorem \ref{thm:schwartz-kernel} is called the \textit{Schwartz kernel}, \textit{distribution kernel} or \textit{Schwartz distribution kernel} of $A$.
+    We write $K=K_A(x,y)=A(x,y)$.
+\end{df}
+
+\begin{remark}
+    Uniqueness in Theorem \ref{thm:schwartz-kernel} is clear: $K$ is determined by its values on $\psi\otimes\phi$ (the uniqueness part of the proof of Theorem \ref{thm:tensor-product}).
+    So $K\mapsto T_K$ is a bijection from $\mathcal D'(X\times Y)$ onto the continuous linear operators $C_c^\infty(Y)\to\mathcal D'(X)$.
+\end{remark}
+
+\begin{remark}
+    The study of the distribution kernel $K_A(x,y)$ of $A$ is an important subject in modern mathematical research.
+\end{remark}
+
+\begin{df}
+    Let $A\colon C_c^\infty(Y)\to\mathcal D'(X)$ be a continuous linear operator.
+    We say that $A$ is \textit{smoothing} if $K_A(x,y)\in C^\infty(X\times Y)$.
+    If $A$ is a smoothing operator, then
+    \begin{align*}
+        (A\phi)(\psi)=\int_{X\times Y}K_A(x,y)\phi(y)\psi(x)\d x\d y\qquad\text{for all }\phi\in C_c^\infty(Y),\ \psi\in C_c^\infty(X),
+    \end{align*}
+    and
+    \begin{align*}
+        (A\phi)(x)=\int_YK_A(x,y)\phi(y)\d y\in C^\infty(X)\qquad\text{for all }\phi\in C_c^\infty(Y).
+    \end{align*}
+\end{df}
+
+\begin{df}
+    Let $H$ be a vector space over $\C$ (or $\R$).
+    $H$ is a \textit{pre-Hilbert space} if there is a map $H\times H\to\C$, $(x,y)\mapsto(x\mid y)$, such that
+    \begin{enumerate}
+        \item $(\alpha x\mid y)=\alpha(x\mid y)$, $\alpha\in\C$, $x,y\in H$,
+        \item $(x+y\mid z)=(x\mid z)+(y\mid z)$, $x,y,z\in H$,
+        \item $(x\mid y)=\overline{(y\mid x)}$, $x,y\in H$,
+        \item $(x\mid x)\ge0$, and $(x\mid x)=0\iff x=0$.
+    \end{enumerate}
+    Denote $\norm x^2=(x\mid x)$.
+    A pre-Hilbert space is a \textit{Hilbert space} if it is complete (with respect to $\norm\cdot$).
+\end{df}
+
+\begin{ex}
+    Let $X\subset\R^n$ be open and $H=L^2(X)$.
+    Then $H$ is a Hilbert space with $(f\mid g)=\int_Xf\bar g\d x$ (finite: $\abs{\int_Xf\bar g}\le\int_X\abs f\abs g\le(\int_X\abs f^2)^{1/2}(\int_X\abs g^2)^{1/2}<+\infty$).
+\end{ex}
+
+\begin{df}
+    Let $x,y$ be vectors of a pre-Hilbert space $H$.
+    $x$ is \textit{orthogonal} to $y$, written $x\perp y$, if $(x\mid y)=0$.
+    Note that $x\perp y\Rightarrow y\perp x$, and $x\perp x$ if and only if $x=0$.
+    For a subspace $M\subset H$, put $M^\perp\coloneqq\set{x\in H\mid(x\mid m)=0\text{ for all }m\in M}$.
+\end{df}
+
+\begin{thm}\label{thm:orthogonal-projection}
+    Let $M$ be a closed linear subspace of a Hilbert space $H$.
+    Then $M^\perp$ is a closed linear subspace.
+    For every $x\in H$ there is a unique decomposition
+    \begin{align*}
+        x=\alpha+\beta\qquad(\alpha\in M,\ \beta\in M^\perp).
+    \end{align*}
+    The map $P_M(x)\coloneqq\alpha$ is called the \textit{orthogonal projection} onto $M$.
+\end{thm}
+\begin{proof}
+    \textit{Claim}: $\abs{(x\mid y)}^2\le\norm x^2\norm y^2$ for all $x,y\in H$.
+    Put $c=(x\mid y)$.
+    For $t\in\R$,
+    \begin{align*}
+        0\le(x+tcy\mid x+tcy)=\norm x^2+2t\abs c^2+t^2\abs c^2\norm y^2.
+    \end{align*}
+    If $c\ne0$, the discriminant is $\le0$: $4\abs c^4\le4\norm x^2\norm y^2\abs c^2$, i.e.\ $\abs c^2\le\norm x^2\norm y^2$ (trivial if $c=0$).
+
+    \textit{$M^\perp$ is closed.}
+    $M^\perp$ is clearly a linear subspace.
+    Let $x_n\in M^\perp$, $\lim x_n=x$, and $m\in M$.
+    By the claim, $(x\mid m)=\lim(x_n\mid m)=0$.
+    So $x\in M^\perp$.
+
+    \textit{Uniqueness.}
+    If $x=\alpha+\beta=\alpha'+\beta'$ ($\alpha,\alpha'\in M$; $\beta,\beta'\in M^\perp$), then $\alpha-\alpha'=\beta'-\beta\in M\cap M^\perp$.
+    So $(\alpha-\alpha'\mid\alpha-\alpha')=0$, $\alpha=\alpha'$, $\beta=\beta'$.
+
+    \textit{Existence.}
+    Let $x\in H$.
+    If $x\in M$, take $\alpha=x$, $\beta=0$.
+    If $x\notin M$, $d\coloneqq\inf_{m\in M}\norm{x-m}>0$ ($M$ closed).
+    Take $m_k\in M$ with $\lim_k\norm{x-m_k}=d$.
+    By the parallelogram law $\norm{a+b}^2+\norm{a-b}^2=2(\norm a^2+\norm b^2)$,
+    \begin{align*}
+        \norm{m_k-m_l}^2&=\norm{(x-m_l)-(x-m_k)}^2\\
+        &=2(\norm{x-m_k}^2+\norm{x-m_l}^2)-4\norm*{x-\frac{m_k+m_l}2}^2\\
+        &\le2(\norm{x-m_k}^2+\norm{x-m_l}^2)-4d^2,
+    \end{align*}
+    since $\frac{m_k+m_l}2\in M$.
+    So $\norm{m_k-m_l}\to0$ as $k,l\to+\infty$.
+    As $H$ is complete and $M$ is closed, $\lim m_k=m\in M$ with $\norm{x-m}=d$.
+    Let $n=x-m$.
+    For $m'\in M$ and $t\in\R$,
+    \begin{align*}
+        d^2\le\norm{x-(m+tm')}^2=\norm{n-tm'}^2=d^2-2t\operatorname{Re}(n\mid m')+t^2\norm{m'}^2.
+    \end{align*}
+    So $t^2\norm{m'}^2-2t\operatorname{Re}(n\mid m')\ge0$ for all $t\in\R$, hence $\operatorname{Re}(n\mid m')=0$ for all $m'\in M$.
+    Replacing $m'$ by $im'$: $\operatorname{Re}(n\mid im')=\operatorname{Im}(n\mid m')=0$.
+    Thus $n\in M^\perp$, and $x=m+n$.
+\end{proof}
+
+Note that $\norm x^2=\norm{P_Mx}^2+\norm{x-P_Mx}^2\ge\norm{P_Mx}^2$, so $P_M$ is linear and continuous, $\norm{P_M}\le1$.
+
+\begin{ex}\label{ex:fock-projection}
+    Consider $\C=\R^2$.
+    Let
+    \begin{align*}
+        H=L^2(\C,e^{-2\abs z^2})=\Bigl\{u\text{ measurable on }\C\ \Big|\ \int_\C\abs u^2e^{-2\abs z^2}\d x<+\infty\Bigr\}.
+    \end{align*}
+    $H$ is a Hilbert space with inner product $(f\mid g)=\int_\C f\bar g\,e^{-2\abs z^2}\d x$.
+    Let
+    \begin{align*}
+        M=\Bigl\{u\in L^2(\C,e^{-2\abs z^2})\ \Big|\ \frac{\pr u}{\pr\bar z}=0\text{ in }\mathcal D'(\C)\Bigr\},\qquad\frac{\pr}{\pr\bar z}=\frac12\Bigl(\frac\pr{\pr x}+i\frac\pr{\pr y}\Bigr)
+    \end{align*}
+    (we call $\frac\pr{\pr\bar z}$ the Cauchy--Riemann operator; if $\frac{\pr f}{\pr\bar z}=0$, $f$ is called an analytic function).
+    By the Weyl lemma (Theorem \ref{thm:weyl-lemma}),
+    \begin{align*}
+        \triangle u=\Bigl(\frac\pr{\pr x}-i\frac\pr{\pr y}\Bigr)\Bigl(\frac\pr{\pr x}+i\frac\pr{\pr y}\Bigr)u=0\ \Longrightarrow\ u\in C^\infty(\C).
+    \end{align*}
+    So $M\subset C^\infty(\C)\cap L^2(\C,e^{-2\abs z^2})$, and $M$ is the space of entire functions in $H$.
+    Understanding $M$ means understanding the behavior of all analytic functions.
+    How do we study $M$?
+    We need the Schwartz kernel theorem.
+    $M$ is a closed subspace of $H$:
+    if $u_j\in M$, $u_j\to u$ in $H$, then $\abs{\int(u_j-u)\psi}\le\norm{u_j-u}_H(\int\abs\psi^2e^{2\abs z^2})^{1/2}\to0$ for $\psi\in C_c^\infty(\C)$, i.e.\ $u_j\to u$ in $\mathcal D'(\C)$, so $\pr_{\bar z}u=\lim\pr_{\bar z}u_j=0$.
+
+    Let $P_M\colon L^2(\C,e^{-2\abs z^2})\to M$ be the orthogonal projection.
+    We have
+    \begin{align*}
+        C_c^\infty(\C)\subset L^2(\C,e^{-2\abs z^2})\xrightarrow{\ P_M\ }M\subset\mathcal D'(\C),
+    \end{align*}
+    and the composition $P_M\colon C_c^\infty(\C)\to\mathcal D'(\C)$ is continuous (by the estimate above and $\norm{P_M}\le1$).
+    Let $K\in\mathcal D'(\C\times\C)$ be the Schwartz kernel of $P_M$, $(P_M\phi)(\psi)=K(\psi\otimes\phi)$.
+    Then
+    \begin{align*}
+        K(z,w)&=\frac2\pi e^{2z\bar w-2\abs w^2}\in C^\infty(\C\times\C),\\
+        (P_Mu)(z)&=\frac2\pi\int_\C e^{2z\bar w-2\abs w^2}u(w)\d w,\qquad u\in L^2(\C,e^{-2\abs z^2}).
+    \end{align*}
+    In particular, $P_M$ is smoothing.
+
+    \textit{Proof.}
+    For $z\in\C$ let $e_z(w)\coloneqq e^{2w\bar z}$.
+    It is entire, and $\abs{e_z(w)}^2e^{-2\abs w^2}=e^{2\abs z^2}e^{-2\abs{w-z}^2}$ is integrable, so $e_z\in M$.
+    Note that
+    \begin{align*}
+        \frac2\pi(u\mid e_z)=\frac2\pi\int_\C u(w)e^{2\bar wz}e^{-2\abs w^2}\d w.
+    \end{align*}
+
+    \textit{Claim}: if $f\in M$, then $f(z)=\frac2\pi(f\mid e_z)$.
+    $f$ is entire, $f(w)=\sum_{k\ge0}a_kw^k$.
+    Put $w=re^{i\theta}$.
+    For fixed $r$, $e^{2z\bar w}=\sum_j(2zr)^je^{-ij\theta}/j!$ and $f(re^{i\theta})=\sum_ka_kr^ke^{ik\theta}$ converge uniformly in $\theta$, so
+    \begin{align*}
+        \int_0^{2\pi}e^{2z\bar w}f(w)\d\theta=2\pi\sum_{k\ge0}a_k\frac{(2z)^kr^{2k}}{k!}.
+    \end{align*}
+    Since $\int_0^{+\infty}r^{2k+1}e^{-2r^2}\d r=\frac{k!}{4\cdot2^k}$ (and $\sum_k\int_0^{+\infty}\abs{a_k}\frac{(2\abs z)^kr^{2k}}{k!}e^{-2r^2}r\d r<+\infty$, so we may sum under the integral),
+    \begin{align*}
+        \frac2\pi\int_\C e^{2z\bar w-2\abs w^2}f(w)\d w=\frac2\pi\int_0^{+\infty}e^{-2r^2}\Bigl(2\pi\sum_ka_k\frac{(2z)^kr^{2k}}{k!}\Bigr)r\d r=\sum_{k\ge0}a_kz^k=f(z).
+    \end{align*}
+    (This is the Cauchy integral formula in disguise.)
+
+    Now let $u\in H$.
+    $P_Mu\in M$ and $u-P_Mu\in M^\perp$, $e_z\in M$, so $(u\mid e_z)=(P_Mu\mid e_z)$.
+    By the claim applied to $f=P_Mu$,
+    \begin{align*}
+        (P_Mu)(z)=\frac2\pi(P_Mu\mid e_z)=\frac2\pi(u\mid e_z)=\frac2\pi\int_\C e^{2z\bar w-2\abs w^2}u(w)\d w.
+    \end{align*}
+    For $\phi,\psi\in C_c^\infty(\C)$, Fubini's theorem gives $(P_M\phi)(\psi)=\iint K(z,w)\psi(z)\phi(w)\d w\d z=K(\psi\otimes\phi)$.
+    So the smooth function $K$ is the Schwartz kernel of $P_M$ (uniqueness in Theorem \ref{thm:schwartz-kernel}).
+
+\end{ex}
+
+\begin{remark}
+    Although $M$ is an infinite-dimensional vector space, the single Schwartz kernel $K(z,w)$ determines the whole space $M$.
+    The Schwartz kernel theorem plays an important role in modern mathematical research.
+\end{remark}
+
+\newpage
+\section{Fourier Transform}\label{sec:fourier}
+\subsection{20261203}\label{ssec:1203}
+\begin{df}[Schwartz space]\label{def:schwartz-space}
+    By $\mathcal L(\R^n)$ we denote the set of all $\phi\in C^\infty(\R^n)$ such that
+    \begin{align*}
+        \sup_{x\in\R^n}\abs{x^\beta\pr_x^\gamma\phi(x)}<+\infty\qquad\text{for all multi-indices }\beta,\gamma\in(\N\cup\set0)^n.
+    \end{align*}
+    Here $x^\beta=x_1^{\beta_1}\cdots x_n^{\beta_n}$.
+    We call $\mathcal L(\R^n)$ the space of \textit{Schwartz test functions}.
+\end{df}
+
+\begin{remark}
+    $C_c^\infty(\R^n)\subset\mathcal L(\R^n)\subset C^\infty(\R^n)$, and the inclusion $C_c^\infty(\R^n)\subset\mathcal L(\R^n)$ is strict: $e^{-\abs x^2}\in\mathcal L(\R^n)$, but $e^{-\abs x^2}\notin C_c^\infty(\R^n)$.
+\end{remark}
+
+\begin{df}[Topology in $\mathcal L(\R^n)$]\label{def:schwartz-topology}
+    Let $f_j\in\mathcal L(\R^n)$, $j=1,2,\dots$.
+    We say that $\lim_{j\to+\infty}f_j=f$ in $\mathcal L(\R^n)$ if for every $\beta,\gamma\in(\N\cup\set0)^n$,
+    \begin{align*}
+        \lim_{j\to+\infty}\sup_{x\in\R^n}\abs{x^\beta\pr_x^\gamma(f_j-f)}=0.
+    \end{align*}
+\end{df}
+
+\begin{lm}\label{lem:density-schwartz}
+    $C_c^\infty(\R^n)$ is dense in $\mathcal L(\R^n)$.
+\end{lm}
+
+\begin{proof}
+    Let $\phi\in\mathcal L(\R^n)$.
+    Take $\psi\in C_c^\infty(\R^n)$ such that $\psi(x)\equiv1$ if $\abs x\le1$ and $\psi(x)\equiv0$ if $\abs x\ge2$.
+    For every $\eps>0$, let $\phi_\eps(x)\coloneqq\phi(x)\psi(\eps x)\in C_c^\infty(\R^n)$.
+    \textit{Claim}: $\lim_{\eps\to0^+}\phi_\eps=\phi$ in $\mathcal L(\R^n)$.
+    Let $\beta,\gamma\in(\N\cup\set0)^n$.
+    By the Leibniz rule,
+    \begin{align*}
+        \sup_x\abs{x^\beta\pr^\gamma(\phi_\eps-\phi)}&=\sup_x\abs{x^\beta\pr^\gamma\bigl(\phi(1-\psi(\eps x))\bigr)}\\
+        &\le\sup_x\abs{x^\beta(\pr^\gamma\phi)(1-\psi(\eps x))}\\
+        &\qquad+\sum_{\substack{\gamma'+\gamma''=\gamma\\\gamma''\ne0}}C_{\gamma',\gamma''}\sup_x\abs{x^\beta(\pr^{\gamma'}\phi)\,\eps^{\abs{\gamma''}}(\pr^{\gamma''}\psi)(\eps x)}.
+    \end{align*}
+    For the first term,
+    \begin{align*}
+        \sup_x\abs{x^\beta(\pr^\gamma\phi)(1+\abs x^2)\frac{1-\psi(\eps x)}{1+\abs x^2}}\le C_1\sup_x\abs{\frac{1-\psi(\eps x)}{1+\abs x^2}}\le\frac{C_1'}{1+\eps^{-2}},
+    \end{align*}
+    since $1-\psi(\eps x)=0$ for $\abs x\le\eps^{-1}$, where $C_1=\sup\abs{x^\beta(\pr^\gamma\phi)(1+\abs x^2)}<+\infty$ and $C_1'=C_1\sup\abs{1-\psi}$.
+    The other terms are $\le C\eps^{\abs{\gamma''}}$ with $C=C_{\gamma',\gamma''}\sup\abs{x^\beta\pr^{\gamma'}\phi}\sup\abs{\pr^{\gamma''}\psi}$.
+    Hence
+    \begin{align*}
+        \sup_x\abs{x^\beta\pr^\gamma(\phi_\eps-\phi)}\le\hat C\Bigl(\frac1{1+\eps^{-2}}+\sum_{\substack{\gamma'+\gamma''=\gamma\\\gamma''\ne0}}\eps^{\abs{\gamma''}}\Bigr)\to0\qquad(\eps\to0^+).
+    \end{align*}
+\end{proof}
+
+\begin{df}[Fourier transform]\label{def:fourier-transform}
+    Let $f(x)\in\mathcal L(\R^n)$.
+    The \textit{Fourier transform} $\widehat f$ is the function in $\R^n$ defined by
+    \begin{align*}
+        \widehat f(\eta)=\mathcal Ff(\eta)\coloneqq\int_{\R^n}e^{-i\langle x,\eta\rangle}f(x)\d x,\qquad\eta\in\R^n,
+    \end{align*}
+    where $\langle x,\eta\rangle=\sum_{j=1}^nx_j\eta_j$, $x=(x_1,\dots,x_n)$, $\eta=(\eta_1,\dots,\eta_n)$.
+\end{df}
+
+\begin{remark}
+    The integral converges since $\abs{f(x)}\le C(1+\abs x)^{-n-1}$.
+    Let $(Rf)(x)\coloneqq f(-x)$.
+    Substituting $x\mapsto-x$ gives $\mathcal FR=R\mathcal F$.
+\end{remark}
+
+\begin{df}\label{def:Dj}
+    For every $j=1,2,\dots,n$, put $D_j\coloneqq-i\frac\pr{\pr x_j}$.
+    Then $D_j\mathcal L(\R^n)\subset\mathcal L(\R^n)$ and $x_j\mathcal L(\R^n)\subset\mathcal L(\R^n)$, $j=1,2,\dots,n$.
+\end{df}
+
+\begin{lm}\label{lem:fourier-schwartz}
+    The Fourier transform $\mathcal F\colon\phi\in\mathcal L(\R^n)\to\widehat\phi$ maps $\mathcal L(\R^n)$ continuously into $\mathcal L(\R^n)$.
+    Moreover, for every $j=1,2,\dots,n$, we have
+    \begin{enumerate}
+        \item $\widehat{D_j\phi}(\eta)=\eta_j\widehat\phi(\eta)$,
+        \item $\widehat{x_j\phi}=-D_j\widehat\phi$,
+        \item for all multi-indices $\beta,\gamma\in(\N\cup\set0)^n$,
+        \begin{align*}
+            \widehat{D^\beta((-x)^\gamma\phi(x))}(\eta)=\eta^\beta(D^\gamma\widehat\phi)(\eta),
+        \end{align*}
+        where $D^\beta=D_1^{\beta_1}\cdots D_n^{\beta_n}=(-i\pr_{x_1})^{\beta_1}\cdots(-i\pr_{x_n})^{\beta_n}$, $\eta^\beta=\eta_1^{\beta_1}\cdots\eta_n^{\beta_n}$.
+    \end{enumerate}
+\end{lm}
+
+\begin{proof}
+    Let $\phi\in\mathcal L(\R^n)$.
+    We have $\widehat\phi(\eta)=\int_{\R^n}e^{-i\langle x,\eta\rangle}\phi(x)\d x$.
+    Since $D_{\eta_j}e^{-i\langle x,\eta\rangle}=-x_je^{-i\langle x,\eta\rangle}$, we get (Lebesgue's dominated convergence theorem)
+    \begin{align*}
+        (D_\eta^\gamma\widehat\phi)(\eta)=\int_{\R^n}e^{-i\langle x,\eta\rangle}(-x)^\gamma\phi(x)\d x.
+    \end{align*}
+    Thus $\widehat{(-x)^\gamma\phi(x)}=D^\gamma\widehat\phi(\eta)$, which gives (ii) for $\gamma=e_j$.
+    Similarly, since $\eta^\beta e^{-i\langle x,\eta\rangle}=(-1)^{\abs\beta}D_x^\beta\bigl(e^{-i\langle x,\eta\rangle}\bigr)$, integration by parts gives
+    \begin{align*}
+        \eta^\beta D_\eta^\gamma\widehat\phi(\eta)&=\int_{\R^n}e^{-i\langle x,\eta\rangle}\eta^\beta(-x)^\gamma\phi(x)\d x\\
+        &=\int_{\R^n}(-1)^{\abs\beta}D_x^\beta\bigl(e^{-i\langle x,\eta\rangle}\bigr)(-x)^\gamma\phi(x)\d x\qquad\text{(integration by parts)}\\
+        &=\int_{\R^n}e^{-i\langle x,\eta\rangle}D_x^\beta\bigl((-x)^\gamma\phi(x)\bigr)\d x=\widehat{D_x^\beta((-x)^\gamma\phi(x))}.
+    \end{align*}
+    We get (i) ($\beta=e_j$, $\gamma=0$) and (iii).
+    Now,
+    \begin{align*}
+        \abs{\eta^\beta D_\eta^\gamma\widehat\phi(\eta)}&=\Bigl\lvert\int_{\R^n}e^{-i\langle x,\eta\rangle}D_x^\beta\bigl((-x)^\gamma\phi(x)\bigr)\d x\Bigr\rvert\\
+        &\le\int_{\R^n}\frac1{(1+\abs x)^{n+1}}(1+\abs x)^{n+1}\abs{D_x^\beta\bigl((-x)^\gamma\phi(x)\bigr)}\d x\\
+        &\le C_1\sup_x\abs{(1+\abs x)^{n+1}D^\beta\bigl((-x)^\gamma\phi(x)\bigr)},\qquad C_1=\int_{\R^n}(1+\abs x)^{-n-1}\d x.
+    \end{align*}
+    So $\widehat\phi\in\mathcal L(\R^n)$.
+    Thus, if $\phi_j\to\phi$ in $\mathcal L(\R^n)$ as $j\to+\infty$, then
+    \begin{align*}
+        \sup_\eta\abs{\eta^\beta D^\gamma(\widehat{\phi_j}-\widehat\phi)(\eta)}\le C_1\sup_x\abs{(1+\abs x)^{n+1}D^\beta\bigl((-x)^\gamma(\phi_j-\phi)\bigr)}\to0\qquad(j\to+\infty).
+    \end{align*}
+    Thus, the map $\phi\in\mathcal L(\R^n)\to\widehat\phi\in\mathcal L(\R^n)$ is continuous.
+\end{proof}
+
+\begin{ex}\label{ex:fourier-gaussian}
+    Let $\phi(x)=e^{-\abs x^2/2}\in\mathcal L(\R^n)$.
+    We calculate $\widehat\phi(\eta)$.
+    We have
+    \begin{align*}
+        \widehat\phi(\eta)&=\int_{\R^n}e^{-i\langle x,\eta\rangle}e^{-\abs x^2/2}\d x=\int_{\R^n}e^{\sum_{j=1}^n(-ix_j\eta_j-x_j^2/2)}\d x\\
+        &=e^{-\abs\eta^2/2}\int_{\R^n}e^{-\frac12\sum_{j=1}^n(x_j+i\eta_j)^2}\d x.
+    \end{align*}
+    \textit{Claim}: $\int_{\R^n}e^{-\frac12\sum_{j=1}^n(x_j+i\eta_j)^2}\d x=(2\pi)^{n/2}$.
+
+    We prove the claim for $n=1$; the general case follows from Fubini's theorem.
+    We now calculate $\int_\R e^{-\frac12(x+i\eta)^2}\d x$.
+    We may assume that $\eta>0$.
+    For $M>0$, let $\Gamma_M=\set{x+iy\in\C\mid-M\le x\le M,\ 0\le y\le\eta}$, with its boundary oriented counterclockwise.
+    By Cauchy's integral theorem, $\int_{\pr\Gamma_M}e^{-z^2/2}\d z=0$ ($e^{-z^2/2}$ is entire).
+    We have
+    \begin{align*}
+        0=\int_{\pr\Gamma_M}e^{-z^2/2}\d z&=\int_{-M}^Me^{-x^2/2}\d x+i\int_0^\eta e^{-\frac12(M+iy)^2}\d y\\
+        &\qquad-\int_{-M}^Me^{-\frac12(x+i\eta)^2}\d x-i\int_0^\eta e^{-\frac12(-M+iy)^2}\d y.
+    \end{align*}
+    On the vertical sides, $\abs{e^{-\frac12(\pm M+iy)^2}}=e^{-(M^2-y^2)/2}\le e^{\eta^2/2}e^{-M^2/2}\to0$.
+    Let $M\to+\infty$; we get
+    \begin{align*}
+        \int_{-\infty}^{+\infty}e^{-x^2/2}\d x=\int_{-\infty}^{+\infty}e^{-\frac12(x+i\eta)^2}\d x.
+    \end{align*}
+    Since $\int_{-\infty}^{+\infty}e^{-x^2/2}\d x=\sqrt{2\pi}$, we get the claim for $n=1$.
+    (For $\eta<0$ use the rectangle in the lower half plane.)
+
+    From the claim, we get $\widehat\phi(\eta)=(2\pi)^{n/2}e^{-\abs\eta^2/2}=(2\pi)^{n/2}\phi(\eta)$.
+\end{ex}
+
+\begin{lm}\label{lem:taylor-schwartz}
+    Let $\psi\in\mathcal L(\R^n)$ and $p\in\R^n$ with $\psi(p)=0$.
+    Then $\psi=\sum_{j=1}^n(x_j-p_j)\psi_j$ for some $\psi_j\in\mathcal L(\R^n)$.
+\end{lm}
+
+\begin{proof}
+    The functions given by Taylor's formula, $\int_0^1(\pr_j\psi)(p+t(x-p))\d t$, are smooth but need not be Schwartz (they decay only like $\abs x^{-1}$), so we cut off first.
+    Take $\chi,\chi_2\in C_c^\infty(\R^n)$ with $\chi=1$ near $p$ and $\chi_2=1$ on $\sp\chi$.
+    Then $\chi\psi$ vanishes at $p$, and
+    \begin{align*}
+        \chi\psi=\chi_2\chi\psi=\sum_j(x_j-p_j)\chi_2\psi_j',\qquad\psi_j'(x)=\int_0^1\pr_j(\chi\psi)(p+t(x-p))\d t,
+    \end{align*}
+    with $\chi_2\psi_j'\in C_c^\infty(\R^n)\subset\mathcal L(\R^n)$.
+    Since $(1-\chi)\psi$ vanishes near $p$,
+    \begin{align*}
+        (1-\chi)\psi=\sum_j(x_j-p_j)g_j,\qquad g_j=\frac{(x_j-p_j)(1-\chi)\psi}{\abs{x-p}^2}\in\mathcal L(\R^n).
+    \end{align*}
+    Adding the two gives the decomposition.
+\end{proof}
+
+\begin{lm}\label{lem:scalar-operator}
+    Let $T\colon\mathcal L(\R^n)\to\mathcal L(\R^n)$ be a linear map such that $TD_j\phi=D_jT\phi$, $Tx_j\phi=x_jT\phi$, for all $j=1,2,\dots,n$ and all $\phi\in\mathcal L(\R^n)$.
+    Then $T=c$ for some constant $c$, that is, $T\phi=c\phi$ for all $\phi\in\mathcal L(\R^n)$.
+\end{lm}
+
+\begin{proof}
+    Take $\phi\in\mathcal L(\R^n)$, $\phi(x)>0$ for all $x\in\R^n$.
+    We can just take $\phi(x)=e^{-\abs x^2/2}$.
+    Let $c(x)\coloneqq\frac{(T\phi)(x)}{\phi(x)}\in C^\infty(\R^n)$.
+    Let $\psi\in\mathcal L(\R^n)$.
+    \textit{Claim}: $(T\psi)(x)=c(x)\psi(x)$.
+
+    Let $p=(p_1,\dots,p_n)\in\R^n$.
+    If $\psi(p)=0$, then by Lemma \ref{lem:taylor-schwartz},
+    \begin{align*}
+        \psi(x)=\sum_{j=1}^n(x_j-p_j)\psi_j(x),\qquad\psi_j\in\mathcal L(\R^n),\ j=1,\dots,n.
+    \end{align*}
+    Then $(T\psi)(x)=\sum_{j=1}^n(x_j-p_j)(T\psi_j)(x)$, and hence $(T\psi)(p)=0=c(p)\psi(p)$.
+    If $\psi(p)\ne0$, let
+    \begin{align*}
+        f(x)\coloneqq\frac{\phi(p)}{\psi(p)}\psi(x)-\phi(x)\in\mathcal L(\R^n).
+    \end{align*}
+    Then $f(p)=0$.
+    Hence $(Tf)(p)=0=\frac{\phi(p)}{\psi(p)}(T\psi)(p)-(T\phi)(p)$.
+    We get $(T\psi)(p)=\frac{\psi(p)}{\phi(p)}(T\phi)(p)=c(p)\psi(p)$.
+    The claim follows.
+
+    Thus $T\phi=c\phi$, and
+    \begin{align*}
+        D_j(T\phi)=(D_jc)\phi+cD_j\phi=T(D_j\phi)=c\,(D_j\phi).
+    \end{align*}
+    We get $(D_jc)\phi=0$ for all $j=1,\dots,n$.
+    Hence $D_jc=0$ for all $j$, thus $c$ is a constant.
+\end{proof}
+
+\begin{thm}[Fourier inversion formula]\label{thm:fourier-inversion}
+    The Fourier transform $\mathcal F\colon\phi\in\mathcal L(\R^n)\to\widehat\phi\in\mathcal L(\R^n)$ is an isomorphism with inverse given by $f(x)=(2\pi)^{-n}\int_{\R^n}e^{i\langle x,\eta\rangle}\widehat f(\eta)\d\eta$.
+\end{thm}
+
+\begin{proof}
+    Let $R\colon\mathcal L(\R^n)\to\mathcal L(\R^n)$ be the reflection $R\phi(x)=\phi(-x)$.
+    Put $T=R\mathcal F^2\colon\mathcal L(\R^n)\to\mathcal L(\R^n)$.
+    Let $\phi\in\mathcal L(\R^n)$.
+    For $j=1,\dots,n$, by Lemma \ref{lem:fourier-schwartz} we have
+    \begin{align*}
+        R\mathcal F^2(D_j\phi)=R\mathcal F\bigl(\eta_j\widehat\phi(\eta)\bigr)=R\bigl(-D_j\widehat{\widehat\phi}(\eta)\bigr)=\bigl(-D_j\widehat{\widehat\phi}\bigr)(-\eta)=D_j\bigl(\widehat{\widehat\phi}(-\eta)\bigr)=D_jR\mathcal F^2(\phi).
+    \end{align*}
+    Similarly, for $j=1,\dots,n$,
+    \begin{align*}
+        R\mathcal F^2(x_j\phi)=R\mathcal F\bigl(-D_j\widehat\phi\bigr)=R\bigl(-x_j\widehat{\widehat\phi}(x)\bigr)=x_j\widehat{\widehat\phi}(-x)=x_jR\mathcal F^2(\phi).
+    \end{align*}
+    By Lemma \ref{lem:scalar-operator}, $R\mathcal F^2\phi=c\phi$ for all $\phi\in\mathcal L(\R^n)$, for some constant $c$.
+    We now determine the constant $c$.
+    Let $\phi(x)=e^{-\abs x^2/2}$.
+    Then $\widehat\phi=(2\pi)^{n/2}\phi$ (Example \ref{ex:fourier-gaussian}), $\widehat{\widehat\phi}=(2\pi)^n\phi$ and $R\mathcal F^2\phi=(2\pi)^n\phi$.
+    Hence $c=(2\pi)^n$.
+    We get $(2\pi)^{-n}R\mathcal F^2=I$ on $\mathcal L(\R^n)$.
+    Since $\mathcal FR=R\mathcal F$, also $\mathcal F\bigl((2\pi)^{-n}R\mathcal F\bigr)=I$.
+    Hence $(2\pi)^{-n}R\mathcal F$ is the inverse of $\mathcal F$ (both are continuous).
+    Let $\phi\in\mathcal L(\R^n)$.
+    Then
+    \begin{align*}
+        (2\pi)^{-n}(R\mathcal F\phi)(x)=(2\pi)^{-n}R\Bigl(\int_{\R^n}e^{-i\langle x,\eta\rangle}\phi(\eta)\d\eta\Bigr)=(2\pi)^{-n}\int_{\R^n}e^{i\langle x,\eta\rangle}\phi(\eta)\d\eta.
+    \end{align*}
+\end{proof}
+
+\begin{df}[Fourier inverse transform]\label{def:fourier-inverse}
+    Let $f(x)\in\mathcal L(\R^n)$.
+    The \textit{Fourier inverse transform} of $f$ is given by
+    \begin{align*}
+        \widetilde f(x)\coloneqq(2\pi)^{-n}\int_{\R^n}e^{i\langle x,\eta\rangle}f(\eta)\d\eta\in\mathcal L(\R^n).
+    \end{align*}
+    We write $\check f(x)\coloneqq f(-x)$.
+\end{df}
+
+\begin{remark}
+    From the proof of Theorem \ref{thm:fourier-inversion},
+    \begin{align*}
+        &f(x)=\widehat{\widetilde f}(x)=\widetilde{\widehat f}(x),&&\cdots\ [\mathrm I]\\
+        &\widehat{\widehat f}(x)=(2\pi)^n\check f(x)=(2\pi)^nf(-x).&&\cdots\ [\mathrm{II}]
+    \end{align*}
+\end{remark}
+
+\newpage
 \appendix
 \section{Sard's Theorem and Applications}\label{app:sard}
 {\small\textit{TA session notes, based on the handout by Shou-Heng Xiang (相守恆).}}
