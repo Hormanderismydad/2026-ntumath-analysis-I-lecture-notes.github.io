@@ -4277,6 +4277,401 @@ Note that $\norm x^2=\norm{P_Mx}^2+\norm{x-P_Mx}^2\ge\norm{P_Mx}^2$, so $P_M$ is
 \end{remark}
 
 \newpage
+\subsection{20261208}\label{ssec:1208}
+\begin{remark}
+    By Theorem \ref{thm:fourier-inversion}, for $\phi\in\mathcal L(\R^n)$,
+    \begin{align*}
+        \phi(x)=(2\pi)^{-n}\int_{\R^n}e^{i\langle x,\eta\rangle}\widehat\phi(\eta)\d\eta=(2\pi)^{-n}\int_{\R^n}\int_{\R^n}e^{i\langle x-y,\eta\rangle}\phi(y)\d y\d\eta.
+    \end{align*}
+    Differentiating under the integral sign,
+    \begin{align*}
+        \triangle\phi(x)=(2\pi)^{-n}\int_{\R^n}\int_{\R^n}e^{i\langle x-y,\eta\rangle}(-\abs\eta^2)\phi(y)\d y\d\eta.
+    \end{align*}
+    So to solve $\triangle u=f$ one is led to (formally; the symbol $-\abs\eta^{-2}$ is singular at $\eta=0$)
+    \begin{align*}
+        u(x)\coloneqq(2\pi)^{-n}\int_{\R^n}\int_{\R^n}e^{i\langle x-y,\eta\rangle}\Bigl(-\frac1{\abs\eta^2}\Bigr)f(y)\d y\d\eta.
+    \end{align*}
+    Similarly, $\phi\mapsto(2\pi)^{-n}\iint e^{i\langle x-y,\eta\rangle}\abs\eta\,\phi(y)\d y\d\eta$ is $\sqrt{-\triangle}$.
+    In general one can replace $-\abs\eta^2$ by any function $a(\eta)$ (the symbol).
+\end{remark}
+
+\begin{thm}\label{thm:fourier-L-calculus}
+    Let $f,g\in\mathcal L(\R^n)$.
+    Then
+    \begin{enumerate}
+        \item $\displaystyle\int_{\R^n}\widehat f(x)g(x)\d x=\int_{\R^n}f(x)\widehat g(x)\d x$,
+        \item $\displaystyle\int_{\R^n}f(x)\overline{g(x)}\d x=(2\pi)^{-n}\int_{\R^n}\widehat f(\eta)\overline{\widehat g(\eta)}\d\eta$;
+        in particular $\norm f_{L^2(\R^n)}^2=(2\pi)^{-n}\norm{\widehat f}_{L^2(\R^n)}^2$ (Parseval's formula),
+        \item $\widehat{f\ast g}=\widehat f\cdot\widehat g$,
+        \item $\widehat{f\cdot g}=(2\pi)^{-n}\widehat f\ast\widehat g$.
+    \end{enumerate}
+\end{thm}
+
+\begin{proof}
+    (i) By Fubini's theorem,
+    \begin{align*}
+        \int_{\R^n}\widehat f(\eta)g(\eta)\d\eta&=\int_{\R^n}\int_{\R^n}e^{-i\langle x,\eta\rangle}f(x)g(\eta)\d x\d\eta\\
+        &=\int_{\R^n}f(x)\Bigl(\int_{\R^n}e^{-i\langle x,\eta\rangle}g(\eta)\d\eta\Bigr)\d x=\int_{\R^n}f(x)\widehat g(x)\d x.
+    \end{align*}
+
+    (ii) Let $h(x)\coloneqq(2\pi)^{-n}\overline{\widehat g(x)}\in\mathcal L(\R^n)$.
+    By (i),
+    \begin{align*}
+        (2\pi)^{-n}\int_{\R^n}\widehat f(\eta)\overline{\widehat g(\eta)}\d\eta=\int_{\R^n}\widehat f(x)h(x)\d x=\int_{\R^n}f(\eta)\widehat h(\eta)\d\eta.
+    \end{align*}
+    We have
+    \begin{align*}
+        \overline{\widehat h(\eta)}=(2\pi)^{-n}\int_{\R^n}e^{i\langle x,\eta\rangle}\widehat g(x)\d x=g(\eta)
+    \end{align*}
+    by Theorem \ref{thm:fourier-inversion}, so $\widehat h=\overline g$.
+    Hence the right side is $\int f\overline g\d x$.
+
+    (iii) $f\ast g\in\mathcal L(\R^n)$, since $(1+\abs x)^N\le(1+\abs{x-y})^N(1+\abs y)^N$ and $\pr^\gamma(f\ast g)=(\pr^\gamma f)\ast g$.
+    By Fubini's theorem,
+    \begin{align*}
+        \widehat{f\ast g}(\eta)&=\int_{\R^n}e^{-i\langle x,\eta\rangle}(f\ast g)(x)\d x=\int_{\R^n}\int_{\R^n}e^{-i\langle x,\eta\rangle}f(x-y)g(y)\d y\d x\\
+        &=\int_{\R^n}\int_{\R^n}e^{-i\langle x+y,\eta\rangle}f(x)g(y)\d x\d y=\widehat f(\eta)\widehat g(\eta).
+    \end{align*}
+
+    (iv) Applying (iii) to $\widehat f,\widehat g$ and using $\mathcal F^2f=(2\pi)^n\check f$,
+    \begin{align*}
+        \mathcal F(\widehat f\ast\widehat g)=\mathcal F^2f\cdot\mathcal F^2g=(2\pi)^n\check f\,(2\pi)^n\check g=(2\pi)^{2n}(fg)^\vee=(2\pi)^n\,\mathcal F^2(fg).
+    \end{align*}
+    Since $\mathcal F$ is injective on $\mathcal L(\R^n)$ (Theorem \ref{thm:fourier-inversion}), $\widehat f\ast\widehat g=(2\pi)^n\widehat{fg}$, i.e.\ $\widehat{fg}=(2\pi)^{-n}\widehat f\ast\widehat g$.
+\end{proof}
+
+\begin{df}[Temperate distributions]\label{def:temperate}
+    A continuous linear form on $\mathcal L(\R^n)$ is called a \textit{temperate distribution} (or \textit{Schwartz distribution}).
+    The set of all temperate distributions is denoted by $\mathcal L'(\R^n)$: $u\in\mathcal L'(\R^n)$ means $u\colon\mathcal L(\R^n)\to\C$ is continuous.
+\end{df}
+
+\begin{lm}\label{lem:temperate-seminorm}
+    Let $u\colon\mathcal L(\R^n)\to\C$ be a linear form.
+    Then $u\in\mathcal L'(\R^n)$ if and only if there are $C>0$ and $N_1,N_2\in\N\cup\set0$ such that
+    \begin{align*}
+        \abs{u(\phi)}\le C\sup\set{\abs{x^\beta(\pr_x^\gamma\phi)(x)}\MID\abs\beta\le N_2,\ \abs\gamma\le N_1,\ x\in\R^n}\qquad\text{for all }\phi\in\mathcal L(\R^n).
+    \end{align*}
+    Moreover,
+    \begin{align*}
+        \mathcal E'(\R^n)\subset\mathcal L'(\R^n)\subset\mathcal D'(\R^n),\qquad C^\infty(\R^n)\supset\mathcal L(\R^n)\supset C_c^\infty(\R^n).
+    \end{align*}
+\end{lm}
+
+\begin{proof}
+    ($\Leftarrow$) is clear.
+    ($\Rightarrow$) Let $q_N(\phi)=\sum_{\abs\beta,\abs\gamma\le N}\sup\abs{x^\beta\pr^\gamma\phi}$.
+    If no such bound exists, for every $N$ there is $\phi_N$ with $\abs{u(\phi_N)}>Nq_N(\phi_N)$ (so $q_N(\phi_N)>0$).
+    Put $\psi_N=\phi_N/(Nq_N(\phi_N))$.
+    Then $\abs{u(\psi_N)}>1$, while for $N\ge M$, $q_M(\psi_N)\le q_N(\psi_N)=1/N$, so $\psi_N\to0$ in $\mathcal L(\R^n)$; this contradicts continuity.
+
+    Convergence in $C_c^\infty(\R^n)$ implies convergence in $\mathcal L(\R^n)$, and convergence in $\mathcal L(\R^n)$ implies convergence in $C^\infty(\R^n)$.
+    So $u\in\mathcal L'(\R^n)$ restricts to a distribution, and the restriction is injective by Lemma \ref{lem:density-schwartz}.
+    Likewise $u\in\mathcal E'(\R^n)$ extends to $C^\infty(\R^n)$ (Theorem \ref{thm:extension-E-prime}) and restricts to a continuous form on $\mathcal L(\R^n)$.
+\end{proof}
+
+\begin{ex}\label{ex:polynomial-weight}
+    Fix $m\in\N$.
+    Consider the linear form
+    \begin{align*}
+        T\colon\phi\in\mathcal L(\R^n)\mapsto\int_{\R^n}\phi(x)(1+\abs x)^{-m}\d x\in\C.
+    \end{align*}
+    Then $T\in\mathcal L'(\R^n)$:
+    $\abs{T\phi}\le C_1\sup_x(1+\abs x)^{n+1}\abs{\phi(x)}$, $C_1=\int(1+\abs x)^{-n-1}\d x$, and Lemma \ref{lem:temperate-seminorm} applies.
+\end{ex}
+
+\begin{ex}\label{ex:Lp-temperate}
+    $L^p(\R^n)\subset\mathcal L'(\R^n)$, $1\le p<+\infty$.
+    Indeed, $f\in L^p$ acts by $\phi\mapsto\int f\phi\d x$, and by H\"older's inequality ($\frac1p+\frac1{p'}=1$)
+    \begin{align*}
+        \abs*{\int_{\R^n}f\phi\d x}\le\norm f_{L^p}\norm\phi_{L^{p'}}\le\norm f_{L^p}\Bigl(\int_{\R^n}(1+\abs x)^{-(n+1)p'}\d x\Bigr)^{1/p'}\sup_x(1+\abs x)^{n+1}\abs{\phi(x)}
+    \end{align*}
+    (for $p=1$: $\norm\phi_{L^\infty}$ on the right).
+\end{ex}
+
+\begin{df}[Fourier transform of a temperate distribution]\label{def:fourier-temperate}
+    Let $u\in\mathcal L'(\R^n)$.
+    The \textit{Fourier transform} $\widehat u\in\mathcal L'(\R^n)$ is defined by
+    \begin{align*}
+        \widehat u(\phi)\coloneqq u(\widehat\phi)\qquad\text{for all }\phi\in\mathcal L(\R^n).
+    \end{align*}
+    The \textit{inverse Fourier transform} $\widetilde u\in\mathcal L'(\R^n)$ is defined by $\widetilde u(\phi)\coloneqq u(\widetilde\phi)$, $\phi\in\mathcal L(\R^n)$.
+    We also put $\check u(\phi)\coloneqq u(\check\phi)$.
+\end{df}
+
+\begin{remark}
+    Let $u\in\mathcal L'(\R^n)$, $\phi_j\in\mathcal L(\R^n)$, $j=1,2,\dots$.
+    If $\lim_{j\to+\infty}\phi_j=\phi$ in $\mathcal L(\R^n)$, then $\lim_{j\to+\infty}\widehat{\phi_j}=\widehat\phi$ in $\mathcal L(\R^n)$ (Lemma \ref{lem:fourier-schwartz}).
+    Hence $\lim_{j\to+\infty}\widehat u(\phi_j)=\lim_{j\to+\infty}u(\widehat{\phi_j})=u(\widehat\phi)=\widehat u(\phi)$.
+    Thus $\widehat u$ is a continuous linear form on $\mathcal L(\R^n)$, and Definition \ref{def:fourier-temperate} is well-defined.
+\end{remark}
+
+\begin{remark}
+    If $u=f\in\mathcal L(\R^n)$, then by Theorem \ref{thm:fourier-L-calculus}(i), $\widehat u(\phi)=\int f\widehat\phi\d x=\int\widehat f\phi\d x$.
+    So the definition extends the Fourier transform on $\mathcal L(\R^n)$.
+\end{remark}
+
+\begin{thm}\label{thm:fourier-temperate-iso}
+    The Fourier transform is an isomorphism of $\mathcal L'(\R^n)$, and
+    \begin{align*}
+        \widehat{\widetilde u}=u,\qquad\widetilde{\widehat u}=u,\qquad\widehat{\widehat u}=(2\pi)^n\check u\qquad\text{for all }u\in\mathcal L'(\R^n).
+    \end{align*}
+\end{thm}
+
+\begin{proof}
+    By duality from Theorem \ref{thm:fourier-inversion}: for $\phi\in\mathcal L(\R^n)$,
+    \begin{align*}
+        \widehat{\widetilde u}(\phi)=\widetilde u(\widehat\phi)=u\bigl(\widetilde{\widehat\phi}\bigr)=u(\phi),\qquad\widetilde{\widehat u}(\phi)=\widehat u(\widetilde\phi)=u\bigl(\widehat{\widetilde\phi}\bigr)=u(\phi),
+    \end{align*}
+    \begin{align*}
+        \widehat{\widehat u}(\phi)=\widehat u(\widehat\phi)=u\bigl(\widehat{\widehat\phi}\bigr)=(2\pi)^nu(\check\phi)=(2\pi)^n\check u(\phi).
+    \end{align*}
+    So $u\mapsto\widehat u$ is a linear bijection of $\mathcal L'(\R^n)$ with inverse $u\mapsto\widetilde u$.
+\end{proof}
+
+\begin{thm}\label{thm:fourier-compact-support}
+    Let $u\in\mathcal E'(\R^n)\subset\mathcal L'(\R^n)$.
+    Then
+    \begin{align*}
+        \widehat u(\eta)=u\bigl(e^{-i\langle\cdot,\eta\rangle}\bigr)\in C^\infty(\R^n),
+    \end{align*}
+    where $u\colon C^\infty(\R^n)\to\C$ is applied to $x\mapsto e^{-i\langle x,\eta\rangle}$.
+    That is, $\widehat u(\phi)=\int_{\R^n}u\bigl(e^{-i\langle\cdot,\eta\rangle}\bigr)\phi(\eta)\d\eta$: the distribution $\widehat u$ is given by a $C^\infty$ function.
+\end{thm}
+
+\begin{proof}
+    Put $v(\eta)\coloneqq u(e^{-i\langle\cdot,\eta\rangle})$.
+    The map $\eta\mapsto e^{-i\langle\cdot,\eta\rangle}\in C^\infty(\R^n)$ is smooth (difference quotients converge in $C^\infty(\R^n)$), and $u$ is continuous on $C^\infty(\R^n)$ (Theorem \ref{thm:extension-E-prime}).
+    So $v\in C^\infty(\R^n)$, and $\abs{v(\eta)}\le C(1+\abs\eta)^k$, since $\abs{u(\Phi)}\le C\sum_{\abs\alpha\le k}\sup_K\abs{\pr^\alpha\Phi}$ for $\Phi\in C^\infty(\R^n)$ and some compact $K$.
+
+    Let $\phi\in C_c^\infty(\R^n)$.
+    We have $\widehat u(\phi)=u(\widehat\phi)=u\bigl(\int_{\R^n}e^{-i\langle\cdot,\eta\rangle}\phi(\eta)\d\eta\bigr)$.
+    For $h>0$ let
+    \begin{align*}
+        f_h(x)\coloneqq\sum_{k\in\Z^n}e^{-i\langle x,kh\rangle}\phi(kh)h^n\in C^\infty(\R^n)
+    \end{align*}
+    (a finite sum; note $f_h\notin\mathcal L(\R^n)$).
+    $f_h$ is a Riemann sum, and $\lim_{h\to0^+}f_h=\int_{\R^n}e^{-i\langle\cdot,\eta\rangle}\phi(\eta)\d\eta$ in $C^\infty(\R^n)$ (the same holds for every $x$-derivative).
+    Since $u\in\mathcal E'(\R^n)$, $u(\widehat\phi)=\lim_{h\to0^+}u(f_h)$.
+    Now
+    \begin{align*}
+        u(f_h)=\sum_{k\in\Z^n}u\bigl(e^{-i\langle\cdot,kh\rangle}\bigr)\phi(kh)h^n\to\int_{\R^n}u\bigl(e^{-i\langle\cdot,\eta\rangle}\bigr)\phi(\eta)\d\eta\qquad(h\to0^+),
+    \end{align*}
+    a Riemann sum of the continuous compactly supported function $v\phi$.
+    Thus
+    \begin{align}\label{eq:fourier-compact-support}
+        \widehat u(\phi)=\int_{\R^n}u\bigl(e^{-i\langle\cdot,\eta\rangle}\bigr)\phi(\eta)\d\eta\qquad\text{for all }\phi\in C_c^\infty(\R^n).
+    \end{align}
+    Both sides of \eqref{eq:fourier-compact-support} are continuous in $\phi\in\mathcal L(\R^n)$ (the right side because $\abs v\le C(1+\abs\eta)^k$).
+    Since $C_c^\infty(\R^n)$ is dense in $\mathcal L(\R^n)$ (Lemma \ref{lem:density-schwartz}), \eqref{eq:fourier-compact-support} holds for all $\phi\in\mathcal L(\R^n)$, i.e.\ $\widehat u=v\in C^\infty(\R^n)$.
+\end{proof}
+
+\begin{ex}\label{ex:fourier-delta}
+    Let $\delta=\delta_0\in\mathcal E'(\R^n)$, $\delta(\phi)=\phi(0)$ for all $\phi\in C^\infty(\R^n)$.
+    By Theorem \ref{thm:fourier-compact-support},
+    \begin{align*}
+        \widehat\delta(\eta)=\delta\bigl(e^{-i\langle\cdot,\eta\rangle}\bigr)=1.
+    \end{align*}
+    So $\widehat\delta=1\in\mathcal L'(\R^n)$, and $\widetilde1=\widetilde{\widehat\delta}=\delta$.
+    Formally, $(2\pi)^{-n}\int_{\R^n}e^{i\langle x,\eta\rangle}\d\eta=\delta$.
+\end{ex}
+
+We now treat the Fourier transform on $L^2$ from the point of view of distributions.
+Let $u\in L^2(\R^n)$.
+Then $u\in\mathcal L'(\R^n)$ (Example \ref{ex:Lp-temperate}).
+Although the integral $\int_{\R^n}e^{-i\langle x,\eta\rangle}u(x)\d x$ need not converge, $\widehat u\in\mathcal L'(\R^n)$ is defined.
+
+\begin{thm}[Plancherel]\label{thm:plancherel}
+    Let $u\in L^2(\R^n)$.
+    Then $\widehat u\in L^2(\R^n)$.
+    Moreover, for all $f,g\in L^2(\R^n)$ we have
+    \begin{align*}
+        \int_{\R^n}f(x)\overline{g(x)}\d x=(2\pi)^{-n}\int_{\R^n}\widehat f(\eta)\overline{\widehat g(\eta)}\d\eta.
+    \end{align*}
+    In particular, $\norm{\widehat u}_{L^2(\R^n)}^2=(2\pi)^n\norm u_{L^2(\R^n)}^2$.
+\end{thm}
+
+\begin{proof}
+    Let $u\in L^2(\R^n)$.
+    Take $u_j\in C_c^\infty(\R^n)$, $j=1,2,\dots$, with $\lim_{j\to+\infty}\norm{u_j-u}_{L^2}=0$.
+    Then $u_j\in\mathcal L(\R^n)$, and by Theorem \ref{thm:fourier-L-calculus}(ii),
+    \begin{align*}
+        \lim_{j,k\to+\infty}\norm{\widehat{u_j}-\widehat{u_k}}_{L^2}^2=\lim_{j,k\to+\infty}(2\pi)^n\norm{u_j-u_k}_{L^2}^2=0.
+    \end{align*}
+    So $\set{\widehat{u_j}}_{j=1}^{+\infty}$ is a Cauchy sequence in $L^2(\R^n)$.
+    Since $L^2(\R^n)$ is complete (Theorem \ref{thm:Lp-complete}), there is $U\in L^2(\R^n)$ with $\lim_{j\to+\infty}\widehat{u_j}=U$ in $L^2(\R^n)$.
+    Let $\phi\in\mathcal L(\R^n)$.
+    By Theorem \ref{thm:fourier-L-calculus}(i) and $\phi,\widehat\phi\in L^2$,
+    \begin{align*}
+        \widehat u(\phi)=u(\widehat\phi)=\int_{\R^n}u\widehat\phi\d x=\lim_{j\to+\infty}\int_{\R^n}u_j\widehat\phi\d x=\lim_{j\to+\infty}\int_{\R^n}\widehat{u_j}\phi\d x=\int_{\R^n}U\phi\d x.
+    \end{align*}
+    Hence $\widehat u=U\in L^2(\R^n)$ and
+    \begin{align*}
+        \norm{\widehat u}_{L^2}^2=\lim_{j\to+\infty}\norm{\widehat{u_j}}_{L^2}^2=\lim_{j\to+\infty}(2\pi)^n\norm{u_j}_{L^2}^2=(2\pi)^n\norm u_{L^2}^2.
+    \end{align*}
+
+    Let $f,g\in L^2(\R^n)$.
+    As above, there are $f_j,g_j\in C_c^\infty(\R^n)$ with $f_j\to f$, $g_j\to g$, $\widehat{f_j}\to\widehat f$, $\widehat{g_j}\to\widehat g$ in $L^2(\R^n)$.
+    By Theorem \ref{thm:fourier-L-calculus}(ii),
+    \begin{align*}
+        \int_{\R^n}f\overline g\d x=\lim_{j\to+\infty}\int_{\R^n}f_j\overline{g_j}\d x=\lim_{j\to+\infty}(2\pi)^{-n}\int_{\R^n}\widehat{f_j}\,\overline{\widehat{g_j}}\d\eta=(2\pi)^{-n}\int_{\R^n}\widehat f\,\overline{\widehat g}\d\eta.
+    \end{align*}
+\end{proof}
+
+\begin{thm}\label{thm:fourier-convolution-temperate}
+    Let $u\in\mathcal L'(\R^n)$, $v\in\mathcal E'(\R^n)$.
+    Then $u\ast v\in\mathcal L'(\R^n)$ and $\widehat{u\ast v}=\widehat v\,\widehat u$.
+\end{thm}
+
+\begin{remark}
+    Here $\widehat v\in C^\infty(\R^n)$ (Theorem \ref{thm:fourier-compact-support}), and $\widehat v$ and all its derivatives are polynomially bounded, so $\widehat v\phi\in\mathcal L(\R^n)$ for $\phi\in\mathcal L(\R^n)$.
+    Thus $\widehat v\,\widehat u\in\mathcal L'(\R^n)$ is given by $(\widehat v\,\widehat u)(\phi)=\widehat u(\widehat v\phi)=u\bigl(\mathcal F(\widehat v\phi)\bigr)$.
+\end{remark}
+
+\begin{proof}
+    Let $\phi\in C_c^\infty(\R^n)$.
+    By Remark \ref{rmk:convolution-formula}(i),
+    \begin{align}\label{eq:conv-temperate}
+        (u\ast v)(\phi)=\bigl(u\ast(v\ast\check\phi)\bigr)(0)=u\bigl((v\ast\check\phi)(-\,\cdot)\bigr).
+    \end{align}
+    If $\phi\in\mathcal L(\R^n)$, one checks that $v\ast\check\phi\in\mathcal L(\R^n)$ ($v$ has compact support and finite order), so by \eqref{eq:conv-temperate} $u\ast v$ extends to $\mathcal L(\R^n)$.
+    If $\phi_j\to\phi$ in $\mathcal L(\R^n)$, then $v\ast\check\phi_j\to v\ast\check\phi$ in $\mathcal L(\R^n)$, hence
+    \begin{align*}
+        \lim_{j\to+\infty}(u\ast v)(\phi_j)=\lim_{j\to+\infty}u\bigl((v\ast\check\phi_j)(-\,\cdot)\bigr)=u\bigl((v\ast\check\phi)(-\,\cdot)\bigr)=(u\ast v)(\phi).
+    \end{align*}
+    Thus $u\ast v\in\mathcal L'(\R^n)$.
+
+    Let $\phi\in\mathcal L(\R^n)$.
+    By \eqref{eq:conv-temperate} applied to $\widehat\phi$,
+    \begin{align*}
+        \widehat{u\ast v}(\phi)=(u\ast v)(\widehat\phi)=u\bigl((v\ast(\widehat\phi)^\vee)(-\,\cdot)\bigr).
+    \end{align*}
+    Now
+    \begin{align*}
+        (v\ast(\widehat\phi)^\vee)(x)=v\bigl((\widehat\phi)^\vee(x-\cdot)\bigr)=v\Bigl(\int_{\R^n}e^{i\langle x-\cdot,\eta\rangle}\phi(\eta)\d\eta\Bigr).
+    \end{align*}
+    Repeating the proof of Theorem \ref{thm:fourier-compact-support} (Riemann sums),
+    \begin{align*}
+        (v\ast(\widehat\phi)^\vee)(x)=\int_{\R^n}v\bigl(e^{-i\langle\cdot,\eta\rangle}\bigr)e^{i\langle x,\eta\rangle}\phi(\eta)\d\eta=\int_{\R^n}\widehat v(\eta)e^{i\langle x,\eta\rangle}\phi(\eta)\d\eta.
+    \end{align*}
+    Thus $(v\ast(\widehat\phi)^\vee)(-x)=\int_{\R^n}e^{-i\langle x,\eta\rangle}\widehat v(\eta)\phi(\eta)\d\eta=\mathcal F(\widehat v\phi)(x)$, and
+    \begin{align*}
+        \widehat{u\ast v}(\phi)=u\bigl(\mathcal F(\widehat v\phi)\bigr)=\widehat u(\widehat v\phi)=(\widehat v\,\widehat u)(\phi)\qquad\text{for all }\phi\in\mathcal L(\R^n).
+    \end{align*}
+\end{proof}
+
+\newpage
+\subsection{20261210}\label{ssec:1210}
+\begin{ex}\label{ex:dirac-comb}
+    Let $a\in\R$, $a\ne0$.
+    Consider
+    \begin{align*}
+        u_a\coloneqq\sum_{g\in\Z^n}\delta_{ag},\qquad u_a(\phi)=\sum_{g\in\Z^n}\phi(ag),\quad\phi\in C_c^\infty(\R^n).
+    \end{align*}
+    For $\phi\in C_c^\infty(\R^n)$ the sum is finite, so $u_a\in\mathcal D'(\R^n)$.
+    Let $\phi\in\mathcal L(\R^n)$.
+    For every $N\in\N$ there is $C_N>0$ such that $\abs{\phi(ag)}\le C_N(1+\abs{ag})^{-N}$ for all $g\in\Z^n$, and $\sum_{g\in\Z^n}(1+\abs{ag})^{-N}<+\infty$ for $N>n$.
+    So $u_a(\phi)$ converges, and $u_a\in\mathcal L'(\R^n)$.
+    Classical problem in Fourier analysis: what is $\widehat{u_a}$?
+\end{ex}
+
+\begin{thm}\label{thm:poisson}
+    Let $a\in\R$, $a\ne0$, and $u_a=\sum_{g\in\Z^n}\delta_{ag}\in\mathcal L'(\R^n)$.
+    Then
+    \begin{align*}
+        \widehat{u_a}=\Bigl(\frac{2\pi}{\abs a}\Bigr)^nu_{2\pi/a}=\Bigl(\frac{2\pi}{\abs a}\Bigr)^n\sum_{g\in\Z^n}\delta_{\frac{2\pi}{a}g}.
+    \end{align*}
+\end{thm}
+
+\begin{remark}
+    The board has $(2\pi/a)^n$; for $a<0$ and $n$ odd this has the wrong sign (note $u_a=u_{\abs a}$).
+\end{remark}
+
+\begin{proof}
+    Fix $g_0\in\Z^n$ and let $\phi\in C_c^\infty(\R^n)$.
+    By Theorem \ref{thm:convolution-commutative} and Remark \ref{rmk:convolution-formula}(i), and since $(\delta_{ag_0}\ast\check\phi)(x)=\check\phi(x-ag_0)=\phi(ag_0-x)$,
+    \begin{align*}
+        (\delta_{ag_0}\ast u_a)(\phi)=(u_a\ast\delta_{ag_0})(\phi)=u_a\bigl((\delta_{ag_0}\ast\check\phi)(-\,\cdot)\bigr)=u_a\bigl(\phi(\cdot+ag_0)\bigr)=\sum_{g\in\Z^n}\phi(ag+ag_0)=u_a(\phi).
+    \end{align*}
+    So $\delta_{ag_0}\ast u_a=u_a$.
+    By Theorem \ref{thm:fourier-compact-support}, $\widehat{\delta_{ag_0}}(\eta)=\delta_{ag_0}\bigl(e^{-i\langle\cdot,\eta\rangle}\bigr)=e^{-i\langle ag_0,\eta\rangle}$, so Theorem \ref{thm:fourier-convolution-temperate} gives
+    \begin{align*}
+        \widehat{u_a}=\widehat{\delta_{ag_0}\ast u_a}=e^{-i\langle ag_0,\eta\rangle}\widehat{u_a},\qquad\text{i.e.}\qquad\bigl(1-e^{-i\langle ag_0,\eta\rangle}\bigr)\widehat{u_a}=0.
+    \end{align*}
+    Taking $g_0=e_j$: $m_j\widehat{u_a}=0$, where $m_j(\eta)\coloneqq1-e^{-ia\eta_j}$, $j=1,\dots,n$.
+
+    \textit{Claim 1}: $\sp\widehat{u_a}\subset\frac{2\pi}{a}\Z^n$.
+    Let $\eta_0\notin\frac{2\pi}{a}\Z^n$.
+    Then some $j$ has $a\eta_{0,j}\notin2\pi\Z$, so $m_j\ne0$ on a neighborhood $W$ of $\eta_0$.
+    For $\phi\in C_c^\infty(W)$ put $\psi=\phi/m_j\in C_c^\infty(W)$; then $\widehat{u_a}(\phi)=(m_j\widehat{u_a})(\psi)=0$.
+    So $\widehat{u_a}=0$ on $W$.
+
+    \textit{Claim 2}: $\widehat{u_a}=\sum_{g\in\Z^n}C_g\,\delta_{\frac{2\pi}{a}g}$ with $C_g\in\C$.
+    Fix $g\in\Z^n$, $x_0=\frac{2\pi}{a}g$, and a ball $B$ around $x_0$ of radius $<\pi/\abs a$.
+    On $B$, $m_j$ has only the simple zero $\eta_j=x_{0,j}$, so $\eta_j-x_{0,j}=m_j(\eta)S_j(\eta_j)$ with $S_j$ smooth.
+    Fix $X\in C_c^\infty(B)$ with $X(x_0)=1$.
+    Let $\phi\in C_c^\infty(B)$ and $\psi\coloneqq\phi-\phi(x_0)X\in C_c^\infty(B)$, so $\psi(x_0)=0$.
+    By Taylor's formula, $\psi=\sum_{j=1}^n(\eta_j-x_{0,j})\psi_j$ with $\psi_j\in C^\infty(B)$.
+    Take $\chi\in C_c^\infty(B)$, $\chi=1$ on $\sp\psi$.
+    Then
+    \begin{align*}
+        \psi=\chi\psi=\sum_{j=1}^nm_j\cdot\chi S_j\psi_j,\qquad\chi S_j\psi_j\in C_c^\infty(B),
+    \end{align*}
+    so $\widehat{u_a}(\psi)=\sum_j(m_j\widehat{u_a})(\chi S_j\psi_j)=0$ and
+    \begin{align*}
+        \widehat{u_a}(\phi)=\phi(x_0)\,\widehat{u_a}(X)\eqqcolon C_g\,\phi(x_0).
+    \end{align*}
+    Together with Claim 1 and a partition of unity (Theorem \ref{thm:partition-of-unity}), this gives Claim 2.
+
+    \textit{Claim 3}: all $C_g$ are equal.
+    Let $g_0\in\Z^n$, $\phi\in C_c^\infty(\R^n)$.
+    Substituting $\eta\mapsto\eta+\frac{2\pi}{a}g_0$ and using $e^{-i\langle ag,\frac{2\pi}{a}g_0\rangle}=e^{-2\pi i\langle g,g_0\rangle}=1$,
+    \begin{align*}
+        \widehat{u_a}(\phi)=u_a(\widehat\phi)=\sum_{g\in\Z^n}\int_{\R^n}e^{-i\langle ag,\eta\rangle}\phi(\eta)\d\eta
+        =\sum_{g\in\Z^n}\int_{\R^n}e^{-i\langle ag,\eta\rangle}\phi\Bigl(\eta+\frac{2\pi}{a}g_0\Bigr)\d\eta=\widehat{u_a}\Bigl(\phi\Bigl(\cdot+\frac{2\pi}{a}g_0\Bigr)\Bigr).
+    \end{align*}
+    Choose $\phi\in C_c^\infty(\R^n)$ with $\phi=1$ near $\frac{2\pi}{a}g_0$ and $\phi=0$ near $\frac{2\pi}{a}g$ for $g\ne g_0$.
+    By Claim 2 the left side is $C_{g_0}$ and the right side is $C_0$.
+    So $C_g=C_0\eqqcolon C_a$ for all $g$, and $\widehat{u_a}=C_a\sum_g\delta_{\frac{2\pi}{a}g}$.
+
+    \textit{Determining $C_a$.}
+    Both sides are in $\mathcal L'(\R^n)$ and agree on the dense subspace $C_c^\infty(\R^n)$, so they agree on $\mathcal L(\R^n)$.
+    Let $\phi(x)=e^{-\frac\lambda2\abs x^2}$, $\lambda>0$; by Example \ref{ex:fourier-gaussian} and $x\mapsto x/\sqrt\lambda$, $\widehat\phi(\eta)=\bigl(\frac{2\pi}{\lambda}\bigr)^{n/2}e^{-\frac{\abs\eta^2}{2\lambda}}$.
+    Take $\lambda=\frac{a^2}{2\pi}$.
+    Then
+    \begin{align*}
+        \widehat{u_a}(\phi)=\sum_{g\in\Z^n}\widehat\phi(ag)=\Bigl(\frac{2\pi}{\abs a}\Bigr)^n\sum_{g\in\Z^n}e^{-\pi\abs g^2},\qquad
+        C_a\sum_{g\in\Z^n}\phi\Bigl(\frac{2\pi}{a}g\Bigr)=C_a\sum_{g\in\Z^n}e^{-\pi\abs g^2}.
+    \end{align*}
+    Hence $C_a=\bigl(\frac{2\pi}{\abs a}\bigr)^n$.
+\end{proof}
+
+\begin{cl}[Poisson summation formula]\label{cor:poisson}
+    Let $\phi\in\mathcal L(\R^n)$ and $a\in\R$, $a\ne0$.
+    Then
+    \begin{align*}
+        \sum_{g\in\Z^n}\widehat\phi(ag)=\Bigl(\frac{2\pi}{\abs a}\Bigr)^n\sum_{g\in\Z^n}\phi\Bigl(\frac{2\pi}{a}g\Bigr).
+    \end{align*}
+\end{cl}
+
+\begin{ex}\label{ex:jacobi-theta}
+    Take $a=2\pi$ in Corollary \ref{cor:poisson}: $\sum_{g\in\Z^n}\widehat\phi(2\pi g)=\sum_{g\in\Z^n}\phi(g)$.
+    Let $n=1$ and $\phi(x)=e^{-\frac\lambda2x^2}$, $\lambda>0$, so $\widehat\phi(\eta)=\sqrt{\frac{2\pi}{\lambda}}\,e^{-\frac{\eta^2}{2\lambda}}$.
+    Then
+    \begin{align*}
+        \sqrt{\frac{2\pi}{\lambda}}\sum_{k\in\Z}e^{-\frac{2\pi^2}{\lambda}k^2}=\sum_{k\in\Z}e^{-\frac\lambda2k^2}.
+    \end{align*}
+    With $\lambda=2\pi t$, $t>0$,
+    \begin{align}\label{eq:jacobi-theta}
+        \frac1{\sqrt t}\sum_{k\in\Z}e^{-\frac{\pi k^2}{t}}=\sum_{k\in\Z}e^{-\pi tk^2}\qquad\text{for all }t>0.
+    \end{align}
+\end{ex}
+
+\begin{remark}
+    \eqref{eq:jacobi-theta} is called the \textit{Jacobi theta identity}; it is important in the study of the Riemann zeta function.
+    The Poisson summation formula plays an important role in analytic number theory.
+\end{remark}
+
+\newpage
 \appendix
 \section{Sard's Theorem and Applications}\label{app:sard}
 {\small\textit{TA session notes, based on the handout by Shou-Heng Xiang (相守恆).}}
