@@ -3941,6 +3941,307 @@ With <m>\lambda=2\pi t</m>, <m>t&gt;0</m>,
 <p><xref ref="eq-jacobi-theta" text="global"/> is called the <em>Jacobi theta identity</em>; it is important in the study of the Riemann zeta function.
 The Poisson summation formula plays an important role in analytic number theory.</p>
 </remark>
+<lemma xml:id="lem-gaussian-tempered">
+<statement>
+<p>Let <m>A</m> be an <m>n\times n</m> symmetric complex matrix.
+The function <m>x\in\R^n\mapsto e^{-\frac12\ags{Ax,x}}\in\C</m> is in <m>\mathcal L'(\R^n)</m> if and only if <m>\operatorname{Re}A\ge0</m>, i.e. <m>\ags{(\operatorname{Re}A)x,x}\ge0</m> for all <m>x\in\R^n</m>.</p>
+</statement>
+<proof>
+<p>Exercise (Problem Set 11).
+(If <m>\operatorname{Re}A\ge0</m>, then <m>\abs{e^{-\frac12\ags{Ax,x}}}=e^{-\frac12\ags{(\operatorname{Re}A)x,x}}\le1</m>, so the function is bounded, and <m>\phi\mapsto\int e^{-\frac12\ags{Ax,x}}\phi\,dx</m> is continuous on <m>\mathcal L(\R^n)</m> as in Example <xref ref="ex-polynomial-weight" text="global"/>.)</p>
+</proof>
+</lemma>
+<theorem xml:id="thm-gaussian-ft">
+<title>Fourier transform of Gaussian functions</title>
+<statement>
+<p>Let <m>A</m> be an <m>n\times n</m> symmetric complex matrix with <m>\operatorname{Re}A\ge0</m> and <m>\det A\ne0</m>.
+Let <m>u(x)=e^{-\frac12\ags{Ax,x}}\in\mathcal L'(\R^n)</m> and <m>B=A^{-1}</m>.
+Then
+<md>\widehat u(\eta)=(2\pi)^{n/2}(\det A)^{-1/2}e^{-\frac12\ags{B\eta,\eta}},</md>
+where <m>(\det A)^{-1/2}=D(A)</m> is the branch of Lemma <xref ref="lem-det-branch" text="global"/>.
+The proof is given in Section <xref ref="ssec-1215" text="global"/>.</p>
+</statement>
+</theorem>
+<remark>
+<p>The board writes the constant as <m>(\det B)^{1/2}</m> with <m>\det B=re^{i\theta}</m>, <m>-\pi\le\theta&lt;\pi</m>, <m>(\det B)^{1/2}=r^{1/2}e^{i\theta/2}</m>.
+The correct constant is <m>D(A)=D(B)^{-1}</m> (Lemma <xref ref="lem-det-branch" text="global"/>(iii)), and the polar-angle rule already fails for <m>n=2</m>:
+for <m>A=-iI</m>, <m>u=e^{\frac i2\abs x^2}</m> and <m>\widehat u=2\pi i\,e^{-\frac i2\abs\eta^2}</m>, but the rule gives <m>\det B=-1</m>, <m>\theta=-\pi</m>, and the constant <m>-2\pi i</m>.</p>
+</remark>
+<example xml:id="ex-schrodinger-fourier">
+<title>Schrödinger operator</title>
+<p>Let
+<md>L=\pr_t-\sum_{j,k=1}^nA_{j,k}\pr_{x_j}\pr_{x_k},</md>
+where <m>A=(A_{j,k})</m> is a symmetric complex <m>n\times n</m> matrix with <m>\operatorname{Re}A\ge0</m> and <m>\det A\ne0</m>.
+Cauchy problem: given <m>v\in\mathcal L(\R^n)</m>, find <m>u(t,x)\in C^\infty(\R_+\times\R^n)</m> with
+<md>Lu=\pr_tu-\sum_{j,k=1}^nA_{j,k}\pr_{x_j}\pr_{x_k}u=0,\qquad u(0,x)=v(x).</md>
+Let <m>\widehat u(t,\eta)</m> be the Fourier transform of <m>u</m> in the <m>x</m> variables.
+Since <m>\widehat{\pr_{x_j}\pr_{x_k}u}=-\eta_j\eta_k\widehat u</m>,
+<md>\pr_t\widehat u(t,\eta)+\ags{A\eta,\eta}\widehat u(t,\eta)=0,\qquad\widehat u(0,\eta)=\widehat v(\eta).</md>
+So <m>\widehat u(t,\eta)=e^{-t\ags{A\eta,\eta}}\widehat v(\eta)</m>.
+Put <m>G_t(\eta)=e^{-t\ags{A\eta,\eta}}=e^{-\frac12\ags{2tA\eta,\eta}}</m>.
+Since <m>\mathcal F^2u(t,\cdot)=(2\pi)^nu(t,-\cdot)</m>, <m>\mathcal F\widehat v=(2\pi)^nv(-\cdot)</m> and <m>\mathcal F(fg)=(2\pi)^{-n}\mathcal Ff\ast\mathcal Fg</m>,
+<md>(2\pi)^nu(t,-x)=\mathcal F\bigl(G_t\widehat v\bigr)(x)=(2\pi)^{-n}\bigl(\mathcal FG_t\ast\mathcal F\widehat v\bigr)(x)=\bigl(\mathcal FG_t\ast v(-\cdot)\bigr)(x).</md>
+By Theorem <xref ref="thm-gaussian-ft" text="global"/> with <m>2tA</m> in place of <m>A</m> (and <m>D(2tA)=(2t)^{-n/2}D(A)</m>),
+<md>\mathcal FG_t(x)=(2\pi)^{n/2}(2t)^{-n/2}(\det A)^{-1/2}e^{-\frac{\ags{A^{-1}x,x}}{4t}}.</md>
+Since <m>\mathcal FG_t</m> is even, <m>(2\pi)^{-n}(2\pi)^{n/2}(2t)^{-n/2}=(4\pi t)^{-n/2}</m> gives
+<md>u(t,x)=(4\pi t)^{-n/2}(\det A)^{-1/2}\int_{\R^n}e^{-\frac{\ags{A^{-1}(x-y),x-y}}{4t}}v(y)\,dy.</md></p>
+</example>
+<remark>
+<p>This is <m>u(t,\cdot)=E(\cdot,t)\ast v</m> with the fundamental solution <m>E</m> of Theorem <xref ref="thm-schrodinger-fundamental" text="global"/>.</p>
+</remark>
+</subsection>
+<subsection xml:id="ssec-1215">
+<title>20261215</title>
+<lemma xml:id="lem-constant-distribution">
+<statement>
+<p>Let <m>u\in\mathcal D'(\R^n)</m> with <m>D_ju=0</m>, <m>j=1,\dots,n</m>.
+Then <m>u</m> is a constant function, that is, <m>u(\phi)=c\int_{\R^n}\phi(x)\,dx</m> for all <m>\phi\in C_c^\infty(\R^n)</m>, where <m>c\in\C</m> is a constant.
+If <m>u\in\mathcal L'(\R^n)</m>, this holds for all <m>\phi\in\mathcal L(\R^n)</m>.</p>
+</statement>
+<proof>
+<p>Let <m>\Psi\in C_c^\infty(\R)</m> with <m>\int_\R\Psi(x)\,dx=1</m>.
+Let <m>\phi\in C_c^\infty(\R^n)</m> and put <m>g_0=\phi</m>,
+<md>g_k(x_{k+1},\dots,x_n)\coloneqq\int_{\R^k}\phi(t_1,\dots,t_k,x_{k+1},\dots,x_n)\,dt_1\cdots\,dt_k\in C_c^\infty(\R^{n-k}),\qquad k=1,\dots,n.</md>
+For <m>k=1,\dots,n</m> let
+<md>\phi_k(x)\coloneqq\Psi(x_1)\cdots\Psi(x_{k-1})\int_{-\infty}^{x_k}\bigl(g_{k-1}(t,x_{k+1},\dots,x_n)-\Psi(t)g_k(x_{k+1},\dots,x_n)\bigr)\,dt.</md>
+The integrand has integral <m>0</m> over <m>\R</m>, so <m>\phi_k\in C_c^\infty(\R^n)</m>, and
+<md>\pr_{x_k}\phi_k=\Psi(x_1)\cdots\Psi(x_{k-1})\bigl(g_{k-1}(x_k,\dots,x_n)-\Psi(x_k)g_k(x_{k+1},\dots,x_n)\bigr).</md>
+Since <m>D_ku=0</m>, <m>0=u(\pr_{x_k}\phi_k)</m>, that is,
+<md>u\bigl(\Psi(x_1)\cdots\Psi(x_{k-1})g_{k-1}(x_k,\dots,x_n)\bigr)=u\bigl(\Psi(x_1)\cdots\Psi(x_k)g_k(x_{k+1},\dots,x_n)\bigr).</md>
+Chaining <m>k=1,\dots,n</m> and using <m>g_n=\int_{\R^n}\phi\,dx</m>,
+<md>u(\phi)=u\bigl(\Psi(x_1)\cdots\Psi(x_n)\bigr)\int_{\R^n}\phi(x)\,dx.</md>
+So <m>c=u(\Psi(x_1)\cdots\Psi(x_n))</m>.
+For <m>u\in\mathcal L'(\R^n)</m> both sides are continuous on <m>\mathcal L(\R^n)</m> and agree on the dense subspace <m>C_c^\infty(\R^n)</m> (Lemma <xref ref="lem-density-schwartz" text="global"/>).</p>
+</proof>
+</lemma>
+<remark>
+<p>The board states the lemma for <m>u\in\mathcal L'(\R^n)</m>, but the proof uses only test functions in <m>C_c^\infty(\R^n)</m>, so it holds in <m>\mathcal D'(\R^n)</m>.
+This is needed below: <m>e^{\frac12\ags{B\eta,\eta}}\widehat u</m> need not be temperate.</p>
+</remark>
+<proof ref="thm-gaussian-ft">
+<p>Let <m>u(x)=e^{-\frac12\ags{Ax,x}}</m>, <m>A=(a_{j,k})</m>.
+Since <m>\pr_ju=-(Ax)_ju</m>,
+<md>D_ju=i(Ax)_ju,\qquad(Ax)_j=a_{j,1}x_1+\cdots+a_{j,n}x_n,\quad j=1,\dots,n.</md>
+Taking Fourier transforms (Lemma <xref ref="lem-fourier-schwartz" text="global"/>: <m>\widehat{D_ju}=\eta_j\widehat u</m>, <m>\widehat{x_ku}=-D_k\widehat u</m>; by duality these hold in <m>\mathcal L'</m>),
+<md>\eta_j\widehat u=-i\sum_{k=1}^na_{j,k}D_k\widehat u,\quad\text{i.e.}\quad\eta\,\widehat u=-iA\,D\widehat u,\qquad D=(D_1,\dots,D_n)^{\mathsf T}.</md>
+Multiplying by <m>B=A^{-1}</m> gives <m>(B\eta)\widehat u=-iD\widehat u</m>, that is,
+<md>D_j\widehat u=i(B\eta)_j\widehat u,\qquad j=1,\dots,n.</md>
+Since <m>D_je^{\frac12\ags{B\eta,\eta}}=-i(B\eta)_je^{\frac12\ags{B\eta,\eta}}</m> (<m>B</m> is symmetric), in <m>\mathcal D'(\R^n)</m>
+<md>D_j\bigl(e^{\frac12\ags{B\eta,\eta}}\widehat u\bigr)=e^{\frac12\ags{B\eta,\eta}}\bigl(D_j\widehat u-i(B\eta)_j\widehat u\bigr)=0,\qquad j=1,\dots,n.</md>
+By Lemma <xref ref="lem-constant-distribution" text="global"/>, <m>e^{\frac12\ags{B\eta,\eta}}\widehat u=C_0</m>, so <m>\widehat u=C_0e^{-\frac12\ags{B\eta,\eta}}</m> in <m>\mathcal D'</m>.
+Here <m>\operatorname{Re}B\ge0</m> (Lemma <xref ref="lem-det-branch" text="global"/>(iii)), so both sides lie in <m>\mathcal L'</m> (Lemma <xref ref="lem-gaussian-tempered" text="global"/>), and since <m>C_c^\infty</m> is dense in <m>\mathcal L</m>, the identity holds in <m>\mathcal L'(\R^n)</m>.
+We now determine <m>C_0\in\C</m>.</p>
+<p><em>Case (i)</em>: <m>\operatorname{Re}A&gt;0</m>.
+Then <m>u\in L^1(\R^n)</m>, so <m>\widehat u</m> is the continuous function <m>\int e^{-i\langle x,\eta\rangle}u(x)\,dx</m>, and <m>C_0=\widehat u(0)=\int_{\R^n}e^{-\frac12\ags{Ax,x}}\,dx</m>.
+By Lemma <xref ref="lem-gaussian-integral" text="global"/> and <m>D(\frac12A)=2^{n/2}D(A)</m>,
+<md>C_0=\pi^{n/2}D\bigl(\tfrac12A\bigr)=(2\pi)^{n/2}(\det A)^{-1/2}.</md></p>
+<p><em>Case (ii)</em>: <m>\operatorname{Re}A\ge0</m>.
+For <m>\eps&gt;0</m> let <m>A_\eps\coloneqq A+\eps I</m>, so <m>\operatorname{Re}A_\eps&gt;0</m>, and <m>u_\eps\coloneqq e^{-\frac12\ags{A_\eps x,x}}=e^{-\frac\eps2\abs x^2}u</m>.
+By dominated convergence, <m>u_\eps\to u</m> in <m>\mathcal L'(\R^n)</m> as <m>\eps\to0^+</m>, hence <m>\widehat{u_\eps}\to\widehat u</m> in <m>\mathcal L'(\R^n)</m>.
+By Case (i),
+<md>\widehat{u_\eps}(\eta)=(2\pi)^{n/2}D(A_\eps)e^{-\frac12\ags{A_\eps^{-1}\eta,\eta}}\longrightarrow(2\pi)^{n/2}D(A)e^{-\frac12\ags{A^{-1}\eta,\eta}}</md>
+pointwise, by Lemma <xref ref="lem-det-branch" text="global"/>(ii) and <m>A_\eps^{-1}\to A^{-1}</m>.
+These functions are bounded uniformly in <m>\eps\in(0,1]</m> (<m>D</m> is continuous on <m>H\cup S</m> and <m>\operatorname{Re}A_\eps^{-1}\ge0</m>), so the convergence also holds in <m>\mathcal L'</m> by dominated convergence.
+The theorem follows.</p>
+</proof>
+<remark>
+<p>The board determines <m>C_0</m> in Case (i) by Parseval's formula, <m>\int\abs{\widehat u}^2=C_0^2\int e^{-\ags{B\eta,\eta}}\,d\eta</m>.
+For complex <m>A</m> this should read <m>\abs{C_0}^2\int e^{-\ags{(\operatorname{Re}B)\eta,\eta}}\,d\eta</m>, which only gives <m>\abs{C_0}</m>; evaluating at <m>\eta=0</m> gives <m>C_0</m> itself.</p>
+</remark>
+<example xml:id="ex-kolmogorov">
+<title>Kolmogorov equation, Brownian motion</title>
+<p>Let <m>(x_1,x_2)</m> be coordinates of <m>\R^2</m> and <m>(a,b)\in\R^2</m>.
+Find <m>u(t,x_1,x_2)\in C^\infty(\R_+\times\R^2)</m> with
+<md>\pr_{x_1}^2u+x_1\pr_{x_2}u-\pr_tu=0\ \ (t&gt;0),\qquad\lim_{t\to0^+}u(t,\cdot)=\delta_{(a,b)},</md>
+that is, <m>\lim_{t\to0^+}\int_{\R^2}u(t,x_1,x_2)g(x_1,x_2)\,dx_1\,dx_2=g(a,b)</m> for all <m>g\in C_c^\infty(\R^2)</m>.</p>
+<p>Let <m>\widehat u(t,\eta_1,\eta_2)</m> be the Fourier transform of <m>u</m> in <m>x=(x_1,x_2)</m>.
+Since <m>\widehat{x_1f}=i\pr_{\eta_1}\widehat f</m>, we have <m>\widehat{x_1\pr_{x_2}u}=i\pr_{\eta_1}(i\eta_2\widehat u)=-\eta_2\pr_{\eta_1}\widehat u</m>, so
+<md>-\eta_1^2\widehat u(t,\eta_1,\eta_2)-\eta_2\pr_{\eta_1}\widehat u(t,\eta_1,\eta_2)-\pr_t\widehat u(t,\eta_1,\eta_2)=0\qquad(t&gt;0).</md>
+For <m>t&gt;0</m> let
+<md>H(t)\coloneqq\widehat u(t,\eta_1+t\eta_2,\eta_2)\,e^{\int_0^t(\eta_1+\eta_2s)^2\,ds}.</md>
+By the chain rule and the equation at the point <m>(t,\eta_1+t\eta_2,\eta_2)</m>,
+<md>H'(t)=\Bigl(\pr_t\widehat u+\eta_2\pr_{\eta_1}\widehat u+(\eta_1+\eta_2t)^2\widehat u\Bigr)(t,\eta_1+t\eta_2,\eta_2)\,e^{\int_0^t(\eta_1+\eta_2s)^2\,ds}=0.</md>
+So <m>H(t)=H(0)=\widehat{\delta_{(a,b)}}=e^{-ia\eta_1-ib\eta_2}</m>.
+Since <m>\int_0^t(\eta_1+\eta_2s)^2\,ds=t\eta_1^2+t^2\eta_1\eta_2+\frac{t^3}3\eta_2^2</m>,
+<md>
+<mrow>\widehat u(t,\eta_1+t\eta_2,\eta_2)=e^{-ia\eta_1-ib\eta_2}e^{-\frac12\ags{B\eta,\eta}},\qquad B=\begin{pmatrix}2t&amp;t^2\\t^2&amp;\frac23t^3\end{pmatrix},\quad\det B=\frac{t^4}3.</mrow>
+</md>
+Let <m>F\coloneqq\mathcal F^{-1}\bigl(e^{-\frac12\ags{B\eta,\eta}}\bigr)</m>.
+By Theorem <xref ref="thm-gaussian-ft" text="global"/> (<m>B&gt;0</m> for <m>t&gt;0</m>, <m>\det A=3t^{-4}</m>),
+<md>
+<mrow>F(x_1,x_2)=\frac{\sqrt3}{2\pi t^2}e^{-\frac12\ags{Ax,x}},\qquad A=B^{-1}=\begin{pmatrix}\frac2t&amp;-\frac3{t^2}\\-\frac3{t^2}&amp;\frac6{t^3}\end{pmatrix}.</mrow>
+</md>
+Taking inverse Fourier transforms and using <m>\mathcal F^{-1}\bigl(e^{-ia\eta_1-ib\eta_2}\bigr)=\delta_{(a,b)}</m>,
+<md>\frac1{(2\pi)^2}\int_{\R^2}e^{i(x_1\eta_1+x_2\eta_2)}\widehat u(t,\eta_1+t\eta_2,\eta_2)\,d\eta_1\,d\eta_2=\bigl(\delta_{(a,b)}\ast F\bigr)(x_1,x_2)=F(x_1-a,x_2-b).</md>
+On the other hand, substituting <m>\eta_1\mapsto\eta_1-t\eta_2</m>, the left side is
+<md>\frac1{(2\pi)^2}\int_{\R^2}e^{ix_1\eta_1+i\eta_2(x_2-x_1t)}\widehat u(t,\eta_1,\eta_2)\,d\eta_1\,d\eta_2=u(t,x_1,x_2-x_1t).</md>
+Hence <m>u(t,x_1,x_2-x_1t)=F(x_1-a,x_2-b)</m>, and thus
+<md>
+<mrow>u(t,x_1,x_2)&amp;=F(x_1-a,x_2+x_1t-b)</mrow>
+<mrow>&amp;=\frac{\sqrt3}{2\pi t^2}\exp\Bigl(-\frac{(x_1-a)^2}t+\frac{3(x_1-a)(x_2+x_1t-b)}{t^2}-\frac{3(x_2+x_1t-b)^2}{t^3}\Bigr).</mrow>
+</md></p>
+</example>
+</subsection>
+<subsection xml:id="ssec-1217">
+<title>20261217</title>
+<remark>
+<title>Central limit theorem</title>
+<p>Let <m>X_1,\dots,X_k</m> be independent identically distributed (i.i.d.) random variables with <m>\mathbb E[X_j]=0</m> (expectation) and <m>\operatorname{Var}[X_j]=\sigma^2&gt;0</m> (variance).
+Then
+<md>\frac{X_1+\cdots+X_k}{\sqrt k}\longrightarrow N(0,\sigma^2)\quad\text{(normal distribution)}.</md>
+More precisely, let <m>\eta_k=\frac{X_1+\cdots+X_k}{\sqrt k}</m>.
+Then
+<md>\lim_{k\to+\infty}\mathbb P(\eta_k\le t)=\int_{-\infty}^t\frac1{\sqrt{2\pi}\,\sigma}e^{-\frac{s^2}{2\sigma^2}}\,ds.</md>
+In analytic language: let <m>g\in\mathcal L(\R)</m>, <m>g&gt;0</m>, be a probability density function, i.e. <m>\int_{-\infty}^{+\infty}g(t)\,dt=1</m>.
+The central limit theorem says: assume <m>\int tg(t)\,dt=0</m> and <m>\int t^2g(t)\,dt=\sigma^2&lt;+\infty</m>.
+Then for any <m>\phi\in C_c^\infty(\R)</m>,
+<md>\lim_{k\to+\infty}\int_{\R^k}\phi\Bigl(\frac{t_1+\cdots+t_k}{\sqrt k}\Bigr)g(t_1)\cdots g(t_k)\,dt_1\cdots\,dt_k=\int_{-\infty}^{+\infty}\frac1{\sqrt{2\pi}\,\sigma}e^{-\frac{t^2}{2\sigma^2}}\phi(t)\,dt.</md></p>
+</remark>
+<theorem xml:id="thm-clt">
+<title>Central limit theorem</title>
+<statement>
+<p>Let <m>g\in\mathcal L(\R^n)</m>, <m>g&gt;0</m>.
+Assume that <m>\int_{\R^n}g(x)\,dx=1</m> and <m>\int_{\R^n}x_jg(x)\,dx=0</m> for all <m>j=1,\dots,n</m>.
+Let
+<md>A_{j,\ell}\coloneqq\int_{\R^n}x_jx_\ell\,g(x)\,dx,\qquad j,\ell=1,\dots,n.</md>
+Then <m>A=(A_{j,\ell})_{j,\ell=1}^n</m> is a positive definite symmetric matrix, and for every <m>\phi\in\mathcal L(\R^n)</m>,
+<md>
+<mrow>&amp;\lim_{k\to+\infty}\int_{(\R^n)^k}\phi\Bigl(\frac{x^1+\cdots+x^k}{\sqrt k}\Bigr)g(x^1)\cdots g(x^k)\,dx^1\cdots\,dx^k</mrow>
+<mrow>&amp;\qquad=\bigl(\det(2\pi A)\bigr)^{-\frac12}\int_{\R^n}e^{-\frac12\ags{A^{-1}x,x}}\phi(x)\,dx,</mrow>
+</md>
+where <m>x^j=(x^j_1,\dots,x^j_n)\in\R^n</m>, <m>j=1,\dots,k</m>.</p>
+</statement>
+<proof>
+<p><em><m>A</m> is positive definite.</em>
+Let <m>y\in\R^n</m>, <m>y\ne0</m>.
+Then
+<md>\ags{Ay,y}=\sum_{s,t=1}^nA_{s,t}y_sy_t=\sum_{s,t=1}^n\int_{\R^n}x_sx_ty_sy_t\,g(x)\,dx=\int_{\R^n}\ags{x,y}^2g(x)\,dx&gt;0.</md></p>
+<p><em>Reduction to the Fourier side.</em>
+Let <m>\phi_k(t)\coloneqq\phi(t/\sqrt k)\in\mathcal L(\R^n)</m> and <m>G_k\coloneqq g\ast\cdots\ast g</m> (<m>k</m> factors), <m>G_k\in\mathcal L(\R^n)</m>.
+Substituting <m>t=x^1+\cdots+x^k</m> for <m>x^1</m> and using Fubini's theorem,
+<md>\int_{(\R^n)^k}\phi_k(x^1+\cdots+x^k)g(x^1)\cdots g(x^k)\,dx^1\cdots\,dx^k=\int_{\R^n}\phi_k(t)G_k(t)\,dt,</md>
+and <m>\widehat{G_k}=\widehat g^{\,k}</m> by Theorem <xref ref="thm-fourier-L-calculus" text="global"/>(iii).
+By the Fourier inversion formula <m>G_k(t)=(2\pi)^{-n}\int e^{i\ags{t,\eta}}\widehat{G_k}(\eta)\,d\eta</m> and Fubini's theorem,
+<md>\int_{\R^n}\phi_kG_k\,dt=(2\pi)^{-n}\int_{\R^n}\widehat{\phi_k}(-\eta)\,\widehat g(\eta)^k\,d\eta.</md>
+Since <m>\widehat{\phi_k}(\eta)=\int e^{-i\ags{x,\eta}}\phi(x/\sqrt k)\,dx=k^{n/2}\widehat\phi(\sqrt k\,\eta)</m>, substituting <m>\eta\mapsto\eta/\sqrt k</m> gives
+<md>\int_{\R^n}\phi_kG_k\,dt=(2\pi)^{-n}\int_{\R^n}\widehat\phi(-\eta)\,\Bigl(\widehat g\Bigl(\frac\eta{\sqrt k}\Bigr)\Bigr)^k\,d\eta.</md>
+(On the board this step is done with Parseval's formula.)</p>
+<p><em>Asymptotics of <m>\widehat g</m>.</em>
+By Taylor expansion, since <m>\int g=1</m> and <m>\int x_jg=0</m>,
+<md>
+<mrow>\widehat g\Bigl(\frac\eta{\sqrt k}\Bigr)&amp;=\int_{\R^n}e^{-\frac i{\sqrt k}\ags{x,\eta}}g(x)\,dx</mrow>
+<mrow>&amp;=\int_{\R^n}\Bigl(1-\frac i{\sqrt k}\ags{x,\eta}-\frac1{2k}\ags{x,\eta}^2\Bigr)g(x)\,dx+O\Bigl(\frac1{k\sqrt k}\Bigr)</mrow>
+<mrow>&amp;=1-\frac1{2k}\ags{A\eta,\eta}+O\Bigl(\frac1{k\sqrt k}\Bigr)=e^{-\frac1{2k}\ags{A\eta,\eta}}+O\Bigl(\frac1{k\sqrt k}\Bigr),</mrow>
+</md>
+hence
+<md>\Bigl(\widehat g\Bigl(\frac\eta{\sqrt k}\Bigr)\Bigr)^k=e^{-\frac12\ags{A\eta,\eta}}+O\Bigl(\frac1{\sqrt k}\Bigr).</md>
+More precisely, <m>\abs{e^{-i\theta}-1+i\theta+\theta^2/2}\le\abs\theta^3/6</m> and <m>\abs{e^{-q}-1+q}\le q^2/2</m> (<m>q\ge0</m>) show that the first difference is at most <m>C(\abs\eta^3k^{-3/2}+\abs\eta^4k^{-2})</m>.
+Both <m>\widehat g(\eta/\sqrt k)</m> and <m>e^{-\frac1{2k}\ags{A\eta,\eta}}</m> have modulus <m>\le1</m> (<m>g\ge0</m>, <m>\int g=1</m>, <m>A&gt;0</m>), so <m>\abs{a^k-b^k}\le k\abs{a-b}</m> gives
+<md>\Bigl|\Bigl(\widehat g\Bigl(\frac\eta{\sqrt k}\Bigr)\Bigr)^k-e^{-\frac12\ags{A\eta,\eta}}\Bigr|\le C(1+\abs\eta)^4k^{-1/2}.</md>
+Since <m>\widehat\phi\in\mathcal L(\R^n)</m>,
+<md>\int_{\R^n}\phi_kG_k\,dt=(2\pi)^{-n}\int_{\R^n}\widehat\phi(-\eta)e^{-\frac12\ags{A\eta,\eta}}\,d\eta+O\Bigl(\frac1{\sqrt k}\Bigr).</md></p>
+<p><em>The limit.</em>
+The function <m>e^{-\frac12\ags{A\eta,\eta}}</m> is even.
+By Theorem <xref ref="thm-fourier-L-calculus" text="global"/>(i) and Theorem <xref ref="thm-gaussian-ft" text="global"/> (<m>D(A)=(\det A)^{-1/2}&gt;0</m> for real positive definite <m>A</m>),
+<md>
+<mrow>(2\pi)^{-n}\int_{\R^n}\widehat\phi(\eta)e^{-\frac12\ags{A\eta,\eta}}\,d\eta&amp;=(2\pi)^{-n}\int_{\R^n}\phi(x)(2\pi)^{n/2}(\det A)^{-1/2}e^{-\frac12\ags{A^{-1}x,x}}\,dx</mrow>
+<mrow>&amp;=\bigl(\det(2\pi A)\bigr)^{-1/2}\int_{\R^n}e^{-\frac12\ags{A^{-1}x,x}}\phi(x)\,dx.</mrow>
+</md>
+Letting <m>k\to+\infty</m> proves the theorem.</p>
+</proof>
+</theorem>
+<theorem xml:id="thm-stationary-gaussian">
+<title>Stationary phase formula for Gaussian functions</title>
+<statement>
+<p>Let <m>A</m> be a symmetric <m>n\times n</m> complex matrix with <m>\operatorname{Im}A\ge0</m> and <m>\det A\ne0</m>.
+Then for every <m>N\in\N</m> and every integer <m>s&gt;\frac n2</m> there is a constant <m>C_{N,s}&gt;0</m> such that for all <m>\phi\in\mathcal L(\R^n)</m> and <m>k\ge1</m>,
+<md>
+<mrow>&amp;\Bigl|\int_{\R^n}e^{\frac{ik\ags{Ax,x}}2}\phi(x)\,dx-\det\Bigl(\frac{kA}{2\pi i}\Bigr)^{-\frac12}\sum_{j=0}^{N-1}(2ik)^{-j}\frac{\bigl(\ags{A^{-1}D,D}^j\phi\bigr)(0)}{j!}\Bigr|</mrow>
+<mrow>&amp;\qquad\le C_{N,s}\,k^{-\frac n2-N}\sum_{\abs\gamma\le2N+s}\norm{\pr_x^\gamma\phi}_{L^2(\R^n)},</mrow>
+</md>
+where
+<md>\ags{A^{-1}D,D}^j=\ags{A^{-1}\begin{pmatrix}D_1\\\vdots\\D_n\end{pmatrix},\begin{pmatrix}D_1\\\vdots\\D_n\end{pmatrix}}^j,\qquad D_j=-i\pr_{x_j},</md>
+is a differential operator of order <m>2j</m>.
+We formally write
+<md>\int_{\R^n}e^{\frac{ik\ags{Ax,x}}2}\phi(x)\,dx\sim\det\Bigl(\frac{kA}{2\pi i}\Bigr)^{-\frac12}\sum_{j=0}^{+\infty}(2ik)^{-j}\frac{\bigl(\ags{A^{-1}D,D}^j\phi\bigr)(0)}{j!}.</md></p>
+</statement>
+</theorem>
+<remark>
+<p>Here <m>\det\bigl(\frac{kA}{2\pi i}\bigr)^{-1/2}\coloneqq D\bigl(-\frac{ik}{2\pi}A\bigr)</m>, with <m>D</m> as in Lemma <xref ref="lem-det-branch" text="global"/>; <m>-\frac{ik}{2\pi}A\in S</m> because <m>\operatorname{Re}(-iA)=\operatorname{Im}A\ge0</m>.
+The board omits the factor <m>(2ik)^{-j}</m> in the formal series.</p>
+</remark>
+<proof>
+<p>Let <m>f(x)=e^{\frac{ik}2\ags{Ax,x}}=e^{-\frac12\ags{A'x,x}}</m>, <m>A'=-ikA</m>.
+Then <m>\operatorname{Re}A'=k\operatorname{Im}A\ge0</m> and <m>\det A'\ne0</m>, so by Theorem <xref ref="thm-gaussian-ft" text="global"/>, using <m>A'^{-1}=\frac ikA^{-1}</m> and <m>D(sB)=s^{-n/2}D(B)</m>,
+<md>\widehat f(\eta)=(2\pi)^{n/2}D(-ikA)\,e^{-\frac i{2k}\ags{A^{-1}\eta,\eta}}=c_k\,e^{-\frac i{2k}\ags{A^{-1}\eta,\eta}},\qquad c_k\coloneqq\det\Bigl(\frac{kA}{2\pi i}\Bigr)^{-\frac12}.</md>
+Note that <m>\abs{c_k}=C_Ak^{-n/2}</m>.
+For <m>\phi\in\mathcal L(\R^n)</m> put <m>\psi(\eta)=\widehat\phi(-\eta)</m>; then <m>\widehat\psi=(2\pi)^n\phi</m> by Theorem <xref ref="thm-fourier-inversion" text="global"/>.
+Since <m>\widehat f</m> is even,
+<md>\int_{\R^n}f\phi\,dx=f(\phi)=(2\pi)^{-n}f(\widehat\psi)=(2\pi)^{-n}\widehat f(\psi)=(2\pi)^{-n}c_k\int_{\R^n}\widehat\phi(\eta)e^{-\frac i{2k}\ags{A^{-1}\eta,\eta}}\,d\eta.</md>
+Let <m>w=-\frac i{2k}\ags{A^{-1}\eta,\eta}</m>.
+By Lemma <xref ref="lem-det-branch" text="global"/>(iii) applied to <m>-iA\in S</m>, <m>\operatorname{Re}(iA^{-1})\ge0</m>, i.e. <m>\operatorname{Im}A^{-1}\le0</m>, so <m>\operatorname{Re}w=\frac1{2k}\operatorname{Im}\ags{A^{-1}\eta,\eta}\le0</m>.
+Note that
+<md>\Bigl|e^w-\sum_{j=0}^{N-1}\frac{w^j}{j!}\Bigr|\le\frac{\abs w^N}{N!}\qquad\text{for all }w\in\C\text{ with }\operatorname{Re}w\le0\text{ and all }N\in\N.</md>
+So
+<md>e^{-\frac i{2k}\ags{A^{-1}\eta,\eta}}=\sum_{j=0}^{N-1}\frac1{j!}\Bigl(-\frac i{2k}\ags{A^{-1}\eta,\eta}\Bigr)^j+R_N(\eta,k),\qquad\abs{R_N(\eta,k)}\le\frac1{N!}\Bigl|\frac{\ags{A^{-1}\eta,\eta}}{2k}\Bigr|^N.</md>
+Since <m>\widehat{\ags{A^{-1}D,D}^j\phi}=\ags{A^{-1}\eta,\eta}^j\widehat\phi</m>, the Fourier inversion formula at <m>x=0</m> gives
+<md>(2\pi)^{-n}\int_{\R^n}\ags{A^{-1}\eta,\eta}^j\widehat\phi(\eta)\,d\eta=\bigl(\ags{A^{-1}D,D}^j\phi\bigr)(0).</md>
+With <m>\bigl(-\frac i{2k}\bigr)^j=(2ik)^{-j}</m> we get
+<md>\int_{\R^n}e^{\frac{ik\ags{Ax,x}}2}\phi(x)\,dx=c_k\sum_{j=0}^{N-1}(2ik)^{-j}\frac{\bigl(\ags{A^{-1}D,D}^j\phi\bigr)(0)}{j!}+(2\pi)^{-n}c_k\int_{\R^n}R_N(\eta,k)\widehat\phi(\eta)\,d\eta.</md>
+It remains to estimate the last term.
+We have <m>\abs{R_N(\eta,k)}\le C_0(1+\abs\eta)^{2N}k^{-N}</m>.
+By the Cauchy--Schwarz inequality (<m>s&gt;\frac n2</m> gives <m>\int(1+\abs\eta)^{-2s}\,d\eta&lt;+\infty</m>),
+<md>
+<mrow>\Bigl|\int_{\R^n}R_N\widehat\phi\,d\eta\Bigr|&amp;\le C_0k^{-N}\int_{\R^n}(1+\abs\eta)^{2N+s}\abs{\widehat\phi(\eta)}(1+\abs\eta)^{-s}\,d\eta</mrow>
+<mrow>&amp;\le C_0k^{-N}\Bigl(\int_{\R^n}(1+\abs\eta)^{-2s}\,d\eta\Bigr)^{\frac12}\Bigl(\int_{\R^n}(1+\abs\eta)^{4N+2s}\abs{\widehat\phi(\eta)}^2\,d\eta\Bigr)^{\frac12}</mrow>
+<mrow>&amp;\le C_1k^{-N}\sum_{\abs\gamma\le2N+s}\Bigl(\int_{\R^n}\eta^{2\gamma}\abs{\widehat\phi(\eta)}^2\,d\eta\Bigr)^{\frac12},</mrow>
+</md>
+since <m>(1+\abs\eta)^{2m}\le C\sum_{\abs\gamma\le m}\eta^{2\gamma}</m> with <m>m=2N+s</m>.
+By Parseval's formula (Theorem <xref ref="thm-fourier-L-calculus" text="global"/>(ii)),
+<md>\int_{\R^n}\eta^{2\gamma}\abs{\widehat\phi(\eta)}^2\,d\eta=\int_{\R^n}\abs{\widehat{D^\gamma\phi}}^2\,d\eta=(2\pi)^n\int_{\R^n}\abs{D^\gamma\phi}^2\,dx=(2\pi)^n\norm{\pr_x^\gamma\phi}_{L^2(\R^n)}^2.</md>
+Together with <m>\abs{c_k}=C_Ak^{-n/2}</m> this gives the bound <m>C_{N,s}k^{-\frac n2-N}\sum_{\abs\gamma\le2N+s}\norm{\pr_x^\gamma\phi}_{L^2}</m>.</p>
+</proof>
+<definition xml:id="def-nondegenerate-critical">
+<statement>
+<p>Let <m>X\subset\R^n</m> be an open set and let <m>\varphi\in C^\infty(X)</m> be real-valued.
+A point <m>x_0\in X</m> is a <em>critical point</em> of <m>\varphi</m> if <m>\nabla\varphi(x_0)=0</m>.
+It is a <em>non-degenerate critical point</em> if <m>\nabla\varphi(x_0)=0</m> and <m>\det\varphi''(x_0)\ne0</m>, where
+<md>\varphi''(x_0)=\Bigl(\frac{\pr^2\varphi}{\pr x_j\pr x_\ell}(x_0)\Bigr)_{j,\ell=1}^n</md>
+is the Hessian of <m>\varphi</m>.
+If all critical points of <m>\varphi</m> are non-degenerate, we call <m>\varphi</m> a <em>Morse function</em>.</p>
+</statement>
+</definition>
+<lemma xml:id="lem-morse">
+<title>Morse lemma</title>
+<statement>
+<p>Let <m>\varphi\in C^\infty(X)</m> be real-valued and let <m>x_0\in X</m> be a non-degenerate critical point.
+Then there are open sets <m>U\ni0</m> in <m>\R^n</m> and <m>V\ni x_0</m> in <m>X</m> and a bijective <m>C^\infty</m> map <m>H\colon V\to U</m> with <m>\det H'\ne0</m> on <m>V</m> such that
+<md>\varphi\circ H^{-1}(x)=\varphi(x_0)+\frac12\bigl(x_1^2+\cdots+x_\nu^2-x_{\nu+1}^2-\cdots-x_n^2\bigr),\qquad x\in U.</md></p>
+</statement>
+</lemma>
+<theorem xml:id="thm-stationary-phase">
+<title>The method of stationary phase</title>
+<statement>
+<p>Let <m>\varphi\in C^\infty(X)</m> be real-valued and let <m>x_0\in X</m> be a non-degenerate critical point of <m>\varphi</m>.
+Assume <m>\nabla\varphi(x)\ne0</m> for all <m>x\in X\setminus\set{x_0}</m>.
+Then there are differential operators <m>A_{2j}(D)</m> of order <m>\le2j</m>, <m>j=0,1,2,\dots</m>, with <m>A_0(D)\ne0</m> a constant, such that for every compact set <m>K\subset X</m> and every <m>N\in\N</m> there is a constant <m>C_{K,N}&gt;0</m> with
+<md>
+<mrow>&amp;\Bigl|\int_{\R^n}e^{ik\varphi(x)}\psi(x)\,dx-e^{ik\varphi(x_0)}\sum_{j=0}^{N-1}k^{-\frac n2-j}\bigl(A_{2j}(D)\psi\bigr)(x_0)\Bigr|</mrow>
+<mrow>&amp;\qquad\le C_{K,N}\,k^{-N-\frac n2}\sum_{\abs\gamma\le2N+s}\norm{\pr_x^\gamma\psi}_{L^2(\R^n)}</mrow>
+</md>
+for all <m>\psi\in C_c^\infty(X)</m> with <m>\operatorname{supp}\psi\subset K</m>, where <m>s&gt;\frac n2</m>, <m>s\in\N</m>.</p>
+</statement>
+</theorem>
+<remark>
+<p>The theorem follows from Theorem <xref ref="thm-stationary-gaussian" text="global"/> and Lemma <xref ref="lem-morse" text="global"/>.
+If <m>\operatorname{supp}\psi\subset V</m>, with <m>H</m> as in the Morse lemma, the change of variables <m>x\mapsto H^{-1}(x)</m> gives
+<md>
+<mrow>\int_{\R^n}e^{ik\varphi(x)}\psi(x)\,dx&amp;=\int_{\R^n}e^{ik\varphi(H^{-1}(x))}\psi(H^{-1}(x))\,\abs{\det(H^{-1})'(x)}\,dx</mrow>
+<mrow>&amp;=e^{ik\varphi(x_0)}\int_{\R^n}e^{\frac{ik\ags{Ax,x}}2}\,\psi(H^{-1}(x))\abs{\det(H^{-1})'(x)}\,dx,</mrow>
+</md>
+where <m>A=\operatorname{diag}(1,\dots,1,-1,\dots,-1)</m> (<m>\nu</m> entries <m>1</m>), so Theorem <xref ref="thm-stationary-gaussian" text="global"/> applies with <m>\ags{A^{-1}D,D}=D_1^2+\cdots+D_\nu^2-D_{\nu+1}^2-\cdots-D_n^2</m>.
+(The part of <m>\psi</m> supported away from <m>x_0</m>, where <m>\nabla\varphi\ne0</m>, is handled by integration by parts; this is not written out in the notes.)</p>
+</remark>
 </subsection>
 </section>
 <backmatter>
