@@ -2740,6 +2740,13 @@ Then <m>D</m> is continuous on <m>H\cup S</m> and <m>D(B)^2\det B=1</m>.</p>
 <li>
 <p>The derivatives of <m>D</m> (in the entries <m>B_{j,k}</m>, <m>j\le k</m>) of order <m>m</m> are <m>D(B)P(B^{-1})</m>, with <m>P</m> a polynomial depending only on the order and the indices.</p>
 </li>
+<li>
+<p>For <m>B\in H\cup S</m> let <m>\lambda_1,\dots,\lambda_n</m> be the eigenvalues of <m>B</m> (with multiplicity).
+Then <m>\operatorname{Re}\lambda_j\ge0</m>, <m>\lambda_j\ne0</m>, and
+<md>D(B)=\lambda_1^{-1/2}\cdots\lambda_n^{-1/2},</md>
+where <m>z^{-1/2}</m> is the principal branch.
+That is, if <m>\lambda_j=r_je^{i\theta_j}</m>, <m>r_j&gt;0</m>, <m>-\pi\le\theta_j&lt;\pi</m>, then <m>(\det B)^{-1/2}=r_1^{-1/2}\cdots r_n^{-1/2}e^{-\frac i2(\theta_1+\cdots+\theta_n)}</m>.</p>
+</li>
 </ol></p>
 </statement>
 <proof>
@@ -2767,14 +2774,25 @@ On <m>H</m>, <m>D(B)D(B^{-1})</m> is continuous with square <m>1</m>, hence cons
 For <m>B\in S</m> let <m>\delta\to0^+</m> in <m>D(B+\delta I)D((B+\delta I)^{-1})=1</m>, using (ii).</p>
 <p>(iv) By Jacobi's formula, <m>\pr_{B_{j,k}}D=-\frac12D\operatorname{tr}\bigl(B^{-1}\pr_{B_{j,k}}B\bigr)</m>, and <m>\pr_{B_{j,k}}B^{-1}=-B^{-1}(\pr_{B_{j,k}}B)B^{-1}</m>.
 Induction.</p>
+<p>(v) Let <m>z\ne0</m> with <m>Bz=\lambda z</m>.
+Then <m>\lambda\abs z^2=z^*Bz</m>, so <m>\operatorname{Re}\lambda\abs z^2=z^*(\operatorname{Re}B)z\ge0</m> (as in (i)), with <m>&gt;0</m> if <m>B\in H</m>.
+<m>\lambda\ne0</m> since <m>\det B\ne0</m>.
+Let <m>G(B)\coloneqq\prod_j\lambda_j^{-1/2}</m>.
+<m>G</m> is continuous on <m>H\cup S</m>: the eigenvalues depend continuously on <m>B</m> (as an unordered <m>n</m>-tuple), the product is symmetric in the <m>\lambda_j</m>, and the principal branch is continuous on <m>\set{\operatorname{Re}z\ge0}\setminus\set0</m>.
+Moreover <m>G^2\det=1</m>, and <m>G(B)&gt;0</m> for real positive definite <m>B</m>.
+By the uniqueness in (i), <m>G=D</m> on <m>H</m>.
+By (ii) and continuity, <m>G=D</m> on <m>S</m>.</p>
 </proof>
 </lemma>
 <remark xml:id="rmk-det-branch-polar">
-<p>For <m>n\ge3</m> one cannot define <m>(\det B)^{-1/2}</m> by the polar angle of <m>\det B</m> in <m>(-\pi,\pi]</m>.
+<p>The branch has to be taken eigenvalue by eigenvalue as in (v); the polar angle of <m>\det B</m> alone does not work.
+For <m>n\ge3</m> it fails already on <m>H</m>.
 For example, let <m>B=(\delta+i)I</m>, <m>n=3</m>, <m>\delta\to0^+</m>.
-Then <m>\lambda_j=1/\delta</m> and <m>D(B)=\delta^{-3/2}\bigl((1+i/\delta)^{-1/2}\bigr)^3\to e^{-3\pi i/4}</m>, while the polar angle <m>-\pi/2</m> of <m>\det B\to-i</m> gives <m>e^{i\pi/4}=-e^{-3\pi i/4}</m>.</p>
+Then <m>\lambda_j=1/\delta</m> and <m>D(B)=\delta^{-3/2}\bigl((1+i/\delta)^{-1/2}\bigr)^3\to e^{-3\pi i/4}</m>, while the polar angle <m>-\pi/2</m> of <m>\det B\to-i</m> gives <m>e^{i\pi/4}=-e^{-3\pi i/4}</m>.
+For <m>n=2</m> it fails on <m>S</m>: <m>\det(\pm iI)=-1</m>, but <m>D(iI)=-i</m> and <m>D(-iI)=i</m>, so no choice of the angle of <m>-1</m> works for both.</p>
 </remark>
-<p>Let <m>E(x,t)=(4\pi t)^{-n/2}(\det A)^{-1/2}e^{-\ags{A^{-1}x,x}/4t}</m> for <m>t&gt;0</m> and <m>E=0</m> for <m>t\le0</m>, where <m>(\det A)^{-1/2}=D(A)</m>.
+<p>Let <m>E(x,t)=(4\pi t)^{-n/2}(\det A)^{-1/2}e^{-\ags{A^{-1}x,x}/4t}</m> for <m>t&gt;0</m> and <m>E=0</m> for <m>t\le0</m>, where <m>(\det A)^{-1/2}=D(A)=\prod_j\mu_j^{-1/2}</m>, <m>\mu_j</m> the eigenvalues of <m>A</m> (Lemma <xref ref="lem-det-branch" text="global"/>(v)).
+(The revised board still defines <m>(\det A)^{-1/2}</m> here by the polar angle of <m>\det A</m>; by the remark above this is wrong for <m>n\ge3</m>.)
 For <m>A=iI</m>, <m>\abs E=(4\pi t)^{-n/2}</m> is not locally integrable if <m>n\ge2</m>.
 So <m>E</m> is defined as a distribution, integrating in <m>x</m> first.</p>
 <theorem xml:id="thm-schrodinger-fundamental">
@@ -3958,14 +3976,15 @@ The function <m>x\in\R^n\mapsto e^{-\frac12\ags{Ax,x}}\in\C</m> is in <m>\mathca
 Let <m>u(x)=e^{-\frac12\ags{Ax,x}}\in\mathcal L'(\R^n)</m> and <m>B=A^{-1}</m>.
 Then
 <md>\widehat u(\eta)=(2\pi)^{n/2}(\det A)^{-1/2}e^{-\frac12\ags{B\eta,\eta}},</md>
-where <m>(\det A)^{-1/2}=D(A)</m> is the branch of Lemma <xref ref="lem-det-branch" text="global"/>.
+where <m>(\det A)^{-1/2}=D(A)=\prod_{j=1}^n\mu_j^{-1/2}</m>, with <m>\mu_j</m> the eigenvalues of <m>A</m> and <m>z^{-1/2}</m> the principal branch (Lemma <xref ref="lem-det-branch" text="global"/>(v)).
 The proof is given in Section <xref ref="ssec-1215" text="global"/>.</p>
 </statement>
 </theorem>
 <remark>
-<p>The board writes the constant as <m>(\det B)^{1/2}</m> with <m>\det B=re^{i\theta}</m>, <m>-\pi\le\theta&lt;\pi</m>, <m>(\det B)^{1/2}=r^{1/2}e^{i\theta/2}</m>.
-The correct constant is <m>D(A)=D(B)^{-1}</m> (Lemma <xref ref="lem-det-branch" text="global"/>(iii)), and the polar-angle rule already fails for <m>n=2</m>:
-for <m>A=-iI</m>, <m>u=e^{\frac i2\abs x^2}</m> and <m>\widehat u=2\pi i\,e^{-\frac i2\abs\eta^2}</m>, but the rule gives <m>\det B=-1</m>, <m>\theta=-\pi</m>, and the constant <m>-2\pi i</m>.</p>
+<p>In terms of <m>B=A^{-1}</m> (as on the board): <m>\widehat u(\eta)=(2\pi)^{n/2}(\det B)^{1/2}e^{-\frac12\ags{B\eta,\eta}}</m>, where, with <m>\lambda_j=r_je^{i\theta_j}</m> the eigenvalues of <m>B</m>, <m>r_j&gt;0</m>, <m>-\pi\le\theta_j&lt;\pi</m>,
+<md>(\det B)^{1/2}=r_1^{1/2}\cdots r_n^{1/2}e^{\frac i2(\theta_1+\cdots+\theta_n)}.</md>
+This equals <m>D(A)</m>: the eigenvalues of <m>A</m> are <m>\lambda_j^{-1}</m>, and <m>(\lambda^{-1})^{-1/2}=\lambda^{1/2}</m> for <m>\operatorname{Re}\lambda\ge0</m>.
+For example, <m>A=-iI</m>, <m>n=2</m>: <m>u=e^{\frac i2\abs x^2}</m> and <m>\widehat u=2\pi i\,e^{-\frac i2\abs\eta^2}</m>.</p>
 </remark>
 <example xml:id="ex-schrodinger-fourier">
 <title>Schrödinger operator</title>
